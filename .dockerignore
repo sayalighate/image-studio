@@ -1,0 +1,14 @@
+.git
+.venv
+.github
+data
+scratch
+tests
+__pycache__
+*.pyc
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.env
+.env.*
+fonts/NotoColorEmoji.ttf

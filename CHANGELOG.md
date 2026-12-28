@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com),
+versions follow [SemVer](https://semver.org).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-28
+
+### Added
+- Preset schema (Pydantic v2) with `{{variables}}`, brand kit, safe zones, locked layers and per-preset versions.
+- Layers: background, image, text (auto-fit), code (Pygments themes, window frames, line highlight, diff, carousel
+  auto-split), caption, shape, QR, chart (bar, line, pie, donut) and table.
+- Design: gradients, masks, shadows, outlines, CSS filters, `.cube` LUTs.
+- Fonts: bundled Inter and JetBrains Mono, TTF/OTF/WOFF2 upload, emoji and Unicode, glyph checks (no silent fallback).
+- Renderer: headless Chromium (Playwright 1.66.1) with an offline page, 2 parallel renders, 30 s timeout, bounded queue.
+- Output: PNG, JPEG, WebP, PDF and ZIP, deterministic.
+- REST API under `/v1`: preset CRUD, duplicate, versions, export, import (JSON, YAML, PSD, SVG, XMP, CUBE, Figma),
+  preview, render (image, JSON or Markdown), batch, jobs, schedules, assets, fonts, `/health`.
+- MCP server (official SDK): `list_presets`, `get_preset_schema`, `create_preset`, `render_image` over authenticated
+  Streamable HTTP and stdio.
+- CLI (`studio`): presets, render, batch, keys, fonts, serve, mcp-stdio, watch, backup.
+- Automation: magic resize, CSV/JSON/RSS batch, watch folder, cron scheduling, signed webhooks.
+- Security: API keys (hashed), per-key rate limit, upload checks, SVG sanitiser, HTML/CSS escaping, SSRF guard with host
+  allowlists, structured logs.
+- Docker image, Compose with Caddy (HTTPS), backups, GitHub Actions for CI and tagged releases.

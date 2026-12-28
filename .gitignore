@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/
+data/
+scratch/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+# Large optional font, fetched by scripts/fetch_fonts.py
+fonts/NotoColorEmoji.ttf

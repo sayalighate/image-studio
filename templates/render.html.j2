@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src http://studio.local; font-src http://studio.local; style-src 'unsafe-inline'; script-src 'nonce-studio'">
+<style>
+{% for ff in font_faces %}@font-face{font-family:'{{ ff.family }}';src:url('{{ ff.url }}');font-weight:{{ ff.wmin }} {{ ff.wmax }};font-style:{{ 'italic' if ff.italic else 'normal' }};font-display:block;}
+{% endfor %}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:{{ width }}px;height:{{ height }}px;overflow:hidden;background:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-synthesis:none}
+#canvas{position:absolute;left:0;top:0;width:{{ width }}px;height:{{ height }}px;overflow:hidden;background:{{ canvas_bg }}}
+.layer{position:absolute}
+.inner{width:100%;height:100%}
+.slot{width:100%;height:100%;display:flex;flex-direction:column}
+.fit{width:100%;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
+.codebody{flex:1;min-height:0;overflow:hidden;white-space:pre;tab-size:4}
+.ln{display:flex;align-items:center;white-space:pre}
+.no{display:inline-block;text-align:right;opacity:.45;flex:none}
+.mk{display:inline-block;width:1.4ch;text-align:center;flex:none}
+img{display:block}
+</style>
+</head>
+<body>
+<div id="canvas">
+{% for l in layers %}
+{% if l.kind == 'background' %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" style="{{ l.inner }}">{% if l.img %}<img src="{{ l.img }}" style="{{ l.img_style }}" alt="">{% endif %}</div></div>
+{% elif l.kind in ('text', 'caption') %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" style="{{ l.inner }}"><div class="slot" style="{{ l.slot }}"><div class="fit" data-fit="1" data-idx="{{ l.idx }}" data-min="{{ l.min }}" data-max="{{ l.max }}" style="{{ l.fit }}">{{ l.text }}</div></div></div></div>
+{% elif l.kind == 'image' %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" style="{{ l.inner }}"><img src="{{ l.img }}" style="{{ l.img_style }}" alt=""></div></div>
+{% elif l.kind == 'code' %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" style="{{ l.inner }}">
+{% if l.frame != 'none' %}<div style="{{ l.bar_style }}">{{ l.bar }}</div>{% endif %}
+<div class="codebody" data-check="code" data-idx="{{ l.idx }}" style="{{ l.body_style }}">{%- for ln in l.lines -%}<div class="ln" style="{{ ln.style }}">{% if l.line_numbers %}<span class="no" style="{{ l.no_style }}">{{ ln.number }}</span>{% endif %}{% if l.diff %}<span class="mk">{{ ln.marker }}</span>{% endif %}<span>{{ ln.html }}</span></div>{%- endfor -%}</div></div></div>
+{% elif l.kind in ('shape', 'qr', 'chart') %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" style="{{ l.inner }}">{{ l.svg }}</div></div>
+{% elif l.kind == 'table' %}
+<div class="layer" style="{{ l.outer }}"><div class="inner" data-check="table" data-idx="{{ l.idx }}" style="{{ l.inner }}">
+<table style="{{ l.table_style }}"><thead><tr>{% for c in l.columns %}<th style="{{ l.th_style }}">{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in l.rows %}<tr style="{{ r.style }}">{% for c in r.cells %}<td style="{{ l.td_style }}">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+{% endfor %}
+{% if guide %}<div style="position:absolute;left:{{ guide.left }}px;top:{{ guide.top }}px;right:{{ guide.right }}px;bottom:{{ guide.bottom }}px;border:3px dashed rgba(255,0,128,.85);pointer-events:none"></div>{% endif %}
+</div>
+<script type="application/json" id="cfg">{{ cfg|tojson }}</script>
+<script nonce="studio">
+window.__studioRun = async () => {
+  const cfg = JSON.parse(document.getElementById('cfg').textContent);
+  await Promise.all(cfg.fonts.map(f => document.fonts.load(f.spec, f.text).catch(() => [])));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => null)));
+  const res = [];
+  for (const el of document.querySelectorAll('[data-fit]')) {
+    const slot = el.parentElement;
+    const lo = +el.dataset.min, hi = +el.dataset.max;
+    const fits = s => {
+      el.style.fontSize = s + 'px';
+      return el.scrollHeight <= slot.clientHeight + 1 && el.scrollWidth <= slot.clientWidth + 1;
+    };
+    const ok = fits(lo);
+    let size = lo;
+    if (ok) {
+      let a = lo, b = hi;
+      while (a < b) { const m = Math.ceil((a + b) / 2); if (fits(m)) a = m; else b = m - 1; }
+      size = a;
+      el.style.fontSize = size + 'px';
+    }
+    res.push({idx: +el.dataset.idx, kind: 'text', size, fits: ok});
+  }
+  for (const el of document.querySelectorAll('[data-check]')) {
+    res.push({idx: +el.dataset.idx, kind: el.dataset.check,
+      fits: el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1});
+  }
+  return res;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "code-story",
+  "version": 1,
+  "description": "Vertical code story with a title and a highlighted snippet.",
+  "canvas": {"width": 1080, "height": 1920, "background": "#0f172a"},
+  "variables": {
+    "title": {"type": "string", "required": true, "max": 80},
+    "code": {"type": "string", "required": true}
+  },
+  "layers": [
+    {"type": "text", "value": "{{title}}", "box": [80, 160, 920, 240],
+     "font": "Inter", "size": [40, 88], "weight": 700, "color": "#ffffff", "align": "center"},
+    {"type": "code", "value": "{{code}}", "box": [80, 460, 920, 1100],
+     "language": "python", "theme": "monokai"}
+  ]
+}

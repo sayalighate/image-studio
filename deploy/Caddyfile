@@ -1,0 +1,21 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	request_body {
+		max_size 22MB
+	}
+
+	# REST, MCP (Streamable HTTP) and /health all go to the app; auth is enforced there.
+	reverse_proxy studio:8000 {
+		flush_interval -1
+		transport http {
+			response_header_timeout 60s
+		}
+	}
+}

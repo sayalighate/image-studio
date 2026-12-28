@@ -1,0 +1,216 @@
+# Image Studio
+
+Self-hosted, deterministic social image generator. Describe an image as a preset (JSON or YAML), pass variables, get
+PNG, JPEG, WebP, PDF or ZIP back. REST, MCP and CLI share one service layer and one renderer, so they produce the same
+pixels. No AI or LLM runs at render time.
+
+- Sizes: 1080x1080, 1080x1350, 1080x1920, 1600x900
+- Layers: background, image, text (auto-fit), code, caption, shape, QR, chart, table
+- Code: Pygments themes, window frames, line highlight, diff, carousel auto-split
+- Importers: PSD, SVG, Figma API, XMP, CUBE (each reports unsupported properties)
+- Automation: magic resize, CSV/JSON/RSS batch, watch folder, cron schedules, signed webhooks
+
+## Quick start
+
+```
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+python -m playwright install chromium
+python -m app.cli.main keys create my-key          # prints the key once; only a hash is stored
+python -m app.cli.main serve                       # http://127.0.0.1:8000
+```
+
+Or run the tests: `python -m pytest --cov` (needs Chromium).
+
+Settings come from `STUDIO_*` environment variables or a `.env` file (see `.env.example`). Keys can also be set with
+`STUDIO_API_KEYS=key1,key2` (plaintext or `sha256:<hex>`). With no keys configured every `/v1` call and `/mcp` is refused.
+
+## REST
+
+Authenticate with `Authorization: Bearer <key>` or `X-API-Key`. Errors are `{"code", "message", "field"}` with status
+401, 404, 409, 413, 415, 422, 429 (with `Retry-After`), 501 or 504.
+
+```
+KEY=sk_...
+# create (the spec example is seeded as "code-story")
+curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d @presets/code-story.json http://localhost:8000/v1/presets
+
+# render to an image
+curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d '{"variables":{"title":"Ship it","code":"print(1)"},"format":"png"}' \
+  http://localhost:8000/v1/render/code-story -o out.png
+
+# JSON (base64 + sha256 + warnings) or Markdown (inline data URI)
+curl ... -d '{"variables":{...},"response":"json"}'  http://localhost:8000/v1/render/code-story
+curl ... -d '{"variables":{...},"response":"markdown"}' http://localhost:8000/v1/render/code-story
+```
+
+Render body: `variables`, `format` (png, jpeg, webp, pdf, zip), `quality`, `size` (magic resize, for example `1080x1350`),
+`version`, `response` (`image`, `json`, `markdown`; `Accept` is honoured when omitted).
+
+| Route | Purpose |
+| --- | --- |
+| `GET, POST /v1/presets` | list, create |
+| `GET, PUT, DELETE /v1/presets/{name}` | read (`?version=`), update (new version), delete |
+| `POST /v1/presets/{name}/duplicate` | copy to a new name |
+| `GET /v1/presets/{name}/export?format=json\|yaml` | export |
+| `GET /v1/presets/{name}/versions`, `/schema` | version list, variables JSON Schema |
+| `POST /v1/presets/import` | multipart `file`: JSON, YAML, PSD, SVG, XMP, CUBE. Response has a `report` |
+| `POST /v1/presets/import/figma` | `{file_key, node_id, name}`; needs `STUDIO_FIGMA_TOKEN` |
+| `POST /v1/preview` | render an unsaved preset (`{preset, variables}`), draws safe-zone guides |
+| `POST /v1/render/{name}` | render |
+| `POST /v1/batch`, `GET /v1/jobs/{id}`, `/jobs/{id}/result` | batch rendering and results (ZIP) |
+| `POST, GET, DELETE /v1/schedules` | cron schedules for batches |
+| `POST, GET /v1/assets`, `GET /v1/assets/{id}` | upload and fetch images, SVG, LUTs |
+| `POST, GET /v1/fonts` | upload TTF/OTF/WOFF2, list fonts |
+| `GET /health` | no auth |
+
+`GET /v1/schema` returns the JSON Schema of the preset format. Set `STUDIO_DOCS_ENABLED=true` for `/docs`.
+
+## Preset format
+
+```json
+{
+  "name": "code-story",
+  "version": 1,
+  "canvas": {"width": 1080, "height": 1920, "background": "#0f172a"},
+  "variables": {
+    "title": {"type": "string", "required": true, "max": 80},
+    "code": {"type": "string", "required": true}
+  },
+  "layers": [
+    {"type": "text", "value": "{{title}}", "box": [80, 160, 920, 240], "font": "Inter", "size": [40, 88],
+     "color": "#ffffff", "align": "center"},
+    {"type": "code", "value": "{{code}}", "box": [80, 460, 920, 1100], "language": "python", "theme": "monokai"}
+  ]
+}
+```
+
+- `box` is `[x, y, width, height]`. Layers draw in list order. `size: [min, max]` enables auto-fit; a plain number is fixed.
+- Variables: `string` (`max`/`min` are lengths), `number`, `bool`, `image` (asset id, data URI or allowlisted https URL),
+  `color`. Brand values are available as `{{brand.colors.name}}` and `{{brand.fonts.name}}`. In carousels, `{{slide}}` and `{{slides}}`.
+- Shared layer properties: `opacity`, `rotation`, `shadow`, `outline`, `filters`, `mask`, `visible`, `locked` (needs an `id`).
+  Locked layers cannot be changed or removed by `PUT`.
+- `safe_zone: {top, right, bottom, left, enforce, show}`: layers outside it produce a warning, or an error with `enforce`.
+- Code layer: `language`, `theme`, `frame` (`none`, `macos`, `windows`), `title`, `highlight_lines` (`[3, "5-7"]`),
+  `diff`, `line_numbers`, `carousel` (splits across several images, returned as ZIP or multi-page PDF).
+- Failures are explicit: text that cannot fit at its minimum size returns 422 `text_overflow`; a font without a needed glyph
+  returns `missing_glyph`; an unknown font returns `font_not_found`. Nothing is dropped or substituted.
+- Full schema: `python -m app.cli.main schema`.
+
+## MCP
+
+Tools: `list_presets`, `get_preset_schema(name)`, `create_preset(definition)`, `render_image(name, variables, image?, format="png")`.
+
+Streamable HTTP (authenticated with the same API keys), served at `/mcp`:
+
+```json
+{ "mcpServers": { "image-studio": {
+    "url": "https://studio.example.com/mcp",
+    "headers": { "Authorization": "Bearer sk_..." } } } }
+```
+
+stdio (local, no network auth):
+
+```json
+{ "mcpServers": { "image-studio": {
+    "command": "python", "args": ["-m", "app.cli.main", "mcp-stdio"],
+    "env": { "STUDIO_DATA_DIR": "/path/to/data" } } } }
+```
+
+When served behind a domain add it to `STUDIO_MCP_ALLOWED_HOSTS` (DNS rebinding protection). Tool errors carry the same JSON `{code, message, field}`.
+
+## CLI
+
+```
+studio presets list | show NAME | create FILE | update NAME FILE | duplicate NAME NEW | delete NAME
+studio presets export NAME --format yaml -o out.yaml
+studio presets import file.psd|svg|xmp|cube|json|yaml [--name N] [--replace]
+studio render code-story -v title="Hello" -v code=@snippet.py -o out.png [--size 1080x1350]
+studio batch code-story rows.csv -o batch.zip
+studio keys create NAME | list | revoke ID
+studio fonts add Brand.woff2 | list
+studio serve | mcp-stdio | watch DIR | backup | schema
+```
+
+(`studio` = `python -m app.cli.main`, or the `studio` script after `pip install`.) Values starting with `@` read a file;
+image files become data URIs.
+
+## Importers and unsupported properties
+
+Every import returns `report: {converted, unsupported[]}`. Anything not mapped is listed, never dropped silently.
+
+| Format | Maps to | Reported as unsupported (examples) |
+| --- | --- | --- |
+| SVG | rect, circle, ellipse, line, path, text, embedded raster images, linear and radial gradients, `translate` | filters, masks, clip paths, other transforms, `use`, CSS blocks, external references, per-glyph text positioning |
+| PSD | text and pixel layers (pixels become assets), opacity | blend modes, layer effects, masks, clipping, groups (flattened), smart objects and shapes (rasterized), missing fonts |
+| Figma | text, rectangle, ellipse, solid and gradient fills, strokes, drop shadows, groups | auto layout, image fills, vectors, rotation, per-corner radii, other effects |
+| XMP | Exposure, Contrast, Saturation, grayscale as image filters | every other `crs:` setting (temperature, tint, tone curve, HSL, ...) |
+| CUBE | 3D LUT stored as an asset and applied to an `image` layer (`lut`) | 1D LUTs, non-default domains |
+
+Figma needs `STUDIO_FIGMA_TOKEN` and the host `api.figma.com` (the default allowlist).
+
+## Automation
+
+- **Magic resize**: `size` on render, batch and CLI re-lays a preset on another allowed canvas (boxes scale per axis, type by the smaller factor).
+- **Batch**: `POST /v1/batch` with `source` of type `csv`, `json` (inline `data`) or `rss` (`url`, host must be in `STUDIO_ALLOWED_RSS_HOSTS`).
+  `mapping` maps variables to columns. Max 500 rows. Result is a ZIP with `report.json`. Failed rows do not stop the batch.
+- **Webhooks**: `webhook_url` is called when a job ends, signed with `X-Studio-Signature: sha256=<hmac>` using `STUDIO_WEBHOOK_SECRET`;
+  3 retries. The host must be in `STUDIO_ALLOWED_WEBHOOK_HOSTS`.
+- **Schedules**: `POST /v1/schedules {"cron": "0 9 * * 1", "batch": {...}}` (5 fields, UTC).
+- **Watch folder**: set `STUDIO_WATCH_DIR`; drop `*.csv` or `*.json` into `<dir>/<preset-name>/`. ZIPs appear in `<dir>/_out/`,
+  inputs move to `_done/` or `_failed/` (with an `.error.txt`).
+
+## Security
+
+- API keys (stored as SHA-256, compared in constant time), per-key rate limit (default 60/min), request body cap.
+- Uploads: size cap (20 MB), magic-byte checks, 8000x8000 pixel cap, fonts parsed before they are accepted.
+- SVG sanitising by allowlist (scripts, event handlers, external references, `foreignObject`, entities removed).
+- HTML escaping everywhere user text reaches markup; CSS values and SVG paths are validated; the render page is offline with a CSP.
+- SSRF: outbound requests (image URLs, Figma, RSS, webhooks) need https, an allowlisted host, public IP addresses only, are re-checked on
+  every redirect and connect to the vetted IP. Private ranges (10/8, 127/8, 169.254/16, ...) are always blocked.
+- No secrets in the repo: use environment variables or `.env` (ignored by git). CI scans for secrets and vulnerable dependencies.
+
+Defaults: upload 20 MB, image 8000x8000, render timeout 30 s, 2 parallel renders, 60 requests/min per key, batch 500 rows.
+
+## Deploy and roll back
+
+1. Server with Docker. Clone the repo to `/opt/image-studio`, copy `.env.example` to `.env`, set `DOMAIN`, keys and allowlists
+   (`STUDIO_MCP_ALLOWED_HOSTS` must include the domain).
+2. `docker compose -f deploy/compose.yml up -d`. Caddy gets a certificate for `DOMAIN` automatically. The image runs Chromium
+   with `--no-sandbox` inside the container; the container is the isolation boundary.
+3. Releases: push a tag `vX.Y.Z`. `.github/workflows/release.yml` builds and pushes `ghcr.io/<owner>/image-studio:<tag>` and runs
+   `deploy/deploy.sh` on the server over SSH (secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, environment `production`).
+   The script backs up, starts the new image, waits for `/health` and rolls back to the previous image if it never becomes healthy.
+4. **Rollback**: run the Release workflow manually with `rollback_to=vPREVIOUS`, or on the server `sh deploy/deploy.sh vPREVIOUS`.
+   Data is unchanged by a rollback (SQLite schema only adds tables with `IF NOT EXISTS`).
+
+### Backups
+
+`studio backup` (also run daily by the `backup` service in Compose) writes `data/backups/studio-<UTC>.tar.gz` with a consistent SQLite
+snapshot, assets and uploaded fonts, and keeps the newest `STUDIO_BACKUP_KEEP` (7). Restore: stop the app, then
+`python -c "from pathlib import Path; from app.storage.backup import restore; restore(Path('studio-....tar.gz'), Path('data'))"`.
+
+## Determinism and performance
+
+Same preset, variables, assets and renderer version give identical bytes. Chromium (via the pinned Playwright version and Docker image),
+fonts and encoders are pinned; renders use a fixed viewport, scale factor 1, no animations. Snapshot baselines are per platform.
+
+Measured with `python scripts/bench.py` on a Windows laptop (18 logical CPUs, Chromium already running): first render 0.28 s,
+warm median 0.23 s, p95 0.24 s, browser start 0.39 s. The 3 s target on 2 vCPU / 4 GB has **not** been measured yet: run
+`docker run --cpus 2 --memory 4g ... python scripts/bench.py` on the target host.
+
+## Project layout
+
+```
+app/{api,mcp,cli,core,renderer,importers,automation,storage}   templates/  presets/  fonts/  deploy/  scripts/
+tests/{unit,e2e,snapshots}   .claude/{skills,agents}   .github/workflows/
+```
+
+See `AGENTS.md` (architecture and conventions), `CONTRIBUTING.md` and `CHANGELOG.md`.
+
+## Fonts and licences
+
+Inter and JetBrains Mono (SIL OFL 1.1, licence files in `fonts/`) are bundled. Noto Color Emoji is installed in the Docker image from apt;
+locally run `python scripts/fetch_fonts.py` or Chromium uses the system emoji font.

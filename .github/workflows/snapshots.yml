@@ -1,0 +1,27 @@
+name: Update Linux snapshots
+
+# Manual: renders the snapshot scenarios on Linux and uploads the PNGs as an artifact.
+# Download them into tests/snapshots/linux/ and commit. Snapshots are platform specific.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-color-emoji
+      - run: pip install -e ".[dev]"
+      - run: python -m playwright install --with-deps chromium
+      - run: UPDATE_SNAPSHOTS=1 python -m pytest tests/unit/test_snapshots.py -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-snapshots
+          path: tests/snapshots/linux/
