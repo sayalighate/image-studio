@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
     STUDIO_CHROMIUM_NO_SANDBOX=true
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends fonts-noto-color-emoji \
+    && apt-get install -y --no-install-recommends fonts-noto-color-emoji python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -18,7 +18,8 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 COPY pyproject.toml README.md ./
 COPY app ./app
-RUN pip install .
+# Editable install keeps the package under /app, so templates/, fonts/ and presets/ resolve relative to it.
+RUN pip install -e .
 
 COPY templates ./templates
 COPY fonts ./fonts
