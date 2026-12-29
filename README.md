@@ -186,6 +186,86 @@ Defaults: upload 20 MB, image 8000x8000, render timeout 30 s, 2 parallel renders
 4. **Rollback**: run the Release workflow manually with `rollback_to=vPREVIOUS`, or on the server `sh deploy/deploy.sh vPREVIOUS`.
    Data is unchanged by a rollback (SQLite schema only adds tables with `IF NOT EXISTS`).
 
+### Shared host (existing Caddy, small server)
+
+Use this when the server already runs its own Caddy/nginx and has little RAM (the reference host has 1 GB RAM, 2 vCPU).
+It runs one container, capped at 600 MB, bound to `127.0.0.1` only.
+
+```
+# on the server, once
+git clone https://github.com/sayalighate/image-studio.git ~/image-studio && cd ~/image-studio
+nice -n 19 docker build -f deploy/Dockerfile -t image-studio:latest .   # ~25 min on 1 GB RAM; run it in tmux/nohup
+sh deploy/run-shared-host.sh v1nay.duckdns.org 8110                      # creates .env with a new API key (mode 600)
+```
+
+Add a route in the proxy (needs root; keep the existing sites unchanged), then reload it. For Caddy, inside the site block:
+
+```
+handle_path /studio/* {
+    reverse_proxy 127.0.0.1:8110
+}
+```
+
+The public URL is then `https://<host>/studio/` (for example `https://v1nay.duckdns.org/studio/health`).
+`run-shared-host.sh` sets `STUDIO_MCP_ALLOWED_HOSTS` to include the host. Without it `/mcp` answers 421.
+
+Without root you can add the same route at runtime through Caddy's admin API (`127.0.0.1:2019`, `PUT .../routes/<n>/handle/0/routes/0`
+with `"@id": "image-studio"`). It is lost when Caddy restarts from its Caddyfile. Remove it with `curl -X DELETE http://127.0.0.1:2019/id/image-studio`.
+
+**Update to a new version**
+
+```
+cd ~/image-studio && git pull
+nice -n 19 docker build -f deploy/Dockerfile -t image-studio:latest .   # cached layers make this fast unless dependencies changed
+sh deploy/run-shared-host.sh v1nay.duckdns.org 8110                      # recreates the container; data volume and API key are kept
+curl -s http://127.0.0.1:8110/health
+```
+
+Roll back: tag each build (`-t image-studio:<git-sha>`) and run `STUDIO_IMAGE=image-studio:<old-sha> sh deploy/run-shared-host.sh ...`.
+Data lives in the `image-studio-data` Docker volume and is not touched by updates. Back it up with `docker exec image-studio python -m app.cli.main backup`
+(archives land in the volume under `backups/`).
+
+Notes for small hosts: renders run one at a time (`STUDIO_MAX_PARALLEL_RENDERS=1`). The first render after a start can take about 14 s
+(cold fonts and swap), later renders about 2 s. Build on a bigger machine or in CI and pull the image if the server is under memory pressure.
+
+### Using the hosted instance
+
+Get the API key from the server (it is never printed by the scripts):
+
+```
+ssh vinay@129.203.159.77 "grep STUDIO_API_KEYS ~/image-studio/.env"
+```
+
+```
+BASE=https://v1nay.duckdns.org/studio
+KEY=sk_...                                    # the value from .env
+
+curl $BASE/health                             # no key needed
+curl -H "Authorization: Bearer $KEY" $BASE/v1/presets
+
+# render the bundled preset to a PNG
+curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d '{"variables":{"title":"Hello","code":"print(1)"}}' \
+  $BASE/v1/render/code-story -o out.png
+
+# other sizes and formats
+curl ... -d '{"variables":{...},"size":"1080x1350","format":"webp"}' $BASE/v1/render/code-story -o out.webp
+
+# add your own preset, then render it
+curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d @my-preset.json $BASE/v1/presets
+```
+
+Behind a path prefix, MCP clients use `https://v1nay.duckdns.org/studio/mcp`:
+
+```json
+{ "mcpServers": { "image-studio": {
+    "url": "https://v1nay.duckdns.org/studio/mcp",
+    "headers": { "Authorization": "Bearer sk_..." } } } }
+```
+
+CLI on the server (uses the same data volume): `docker exec -it image-studio python -m app.cli.main presets list`.
+Create more keys with `docker exec image-studio python -m app.cli.main keys create <name>`; the key is printed once.
+
 ### Backups
 
 `studio backup` (also run daily by the `backup` service in Compose) writes `data/backups/studio-<UTC>.tar.gz` with a consistent SQLite

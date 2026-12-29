@@ -5,6 +5,13 @@ versions follow [SemVer](https://semver.org).
 
 ## [Unreleased]
 
+### Added
+- `deploy/run-shared-host.sh` and README sections for running behind an existing reverse proxy on a small host, using and updating the hosted instance.
+
+### Fixed
+- Docker image: install `python3-venv`, and install the package in editable mode so templates, fonts and presets resolve.
+- CI: `pip-audit` no longer uses `--strict` (it failed on the project's own editable install).
+
 ## [0.1.0] - 2026-12-28
 
 ### Added
