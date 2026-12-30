@@ -332,8 +332,10 @@ Same preset, variables, assets and renderer version give identical bytes. Chromi
 fonts and encoders are pinned; renders use a fixed viewport, scale factor 1, no animations. Snapshot baselines are per platform.
 
 Measured with `python scripts/bench.py` on a Windows laptop (18 logical CPUs, Chromium already running): first render 0.28 s,
-warm median 0.23 s, p95 0.24 s, browser start 0.39 s. The 3 s target on 2 vCPU / 4 GB has **not** been measured yet: run
-`docker run --cpus 2 --memory 4g ... python scripts/bench.py` on the target host.
+warm median 0.23 s, p95 0.24 s, browser start 0.39 s. Measured on the 1 GB RAM / 2 vCPU shared server (container limited to 1.5 CPU and 600 MB), warm renders: simple presets such as
+`neo-brutalist-announcement` about 1 s; presets with several large `filters.blur` blobs (`aurora-quote`, `launch-mesh`, `synthwave-story`)
+4 to 14 s, which is under the 30 s timeout but well over 3 s. Blur on large layers is the dominant cost. To speed a preset up on a small host,
+use fewer or smaller blurred blobs, or a smaller `blur` radius. The 3 s target on a dedicated 2 vCPU / 4 GB host has **not** been measured yet.
 
 ## Project layout
 
