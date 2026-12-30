@@ -1,0 +1,275 @@
+{
+  "name": "neo-brutalist-announcement",
+  "version": 1,
+  "description": "Neo-brutalism announcement: thick outlines, hard shadows, loud colours (1080x1080).",
+  "canvas": {
+    "width": 1080,
+    "height": 1080,
+    "background": "#fff1d0"
+  },
+  "variables": {
+    "tag": {
+      "type": "string",
+      "required": true,
+      "default": "Launch week",
+      "max": 24
+    },
+    "headline": {
+      "type": "string",
+      "required": true,
+      "default": "Big news drops today",
+      "max": 40
+    },
+    "sub": {
+      "type": "string",
+      "required": true,
+      "default": "Three new tools, one tiny price. Built in public, shipped on Friday.",
+      "max": 110
+    },
+    "cta": {
+      "type": "string",
+      "required": true,
+      "default": "Get early access",
+      "max": 24
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        720,
+        -150,
+        520,
+        520
+      ],
+      "fill": "#ff5c8a",
+      "outline": {
+        "width": 7,
+        "color": "#000000"
+      },
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        70,
+        100,
+        360,
+        92
+      ],
+      "fill": "#7c8cff",
+      "radius": 46,
+      "outline": {
+        "width": 7,
+        "color": "#000000"
+      },
+      "shadow": {
+        "x": 8,
+        "y": 8,
+        "blur": 0,
+        "spread": 0,
+        "color": "#000000"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{tag}}",
+      "box": [
+        70,
+        100,
+        360,
+        92
+      ],
+      "font": "Space Grotesk",
+      "size": 36,
+      "weight": 700,
+      "color": "#000000",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 2,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        70,
+        250,
+        940,
+        540
+      ],
+      "fill": "#ffe14d",
+      "radius": 30,
+      "outline": {
+        "width": 7,
+        "color": "#000000"
+      },
+      "shadow": {
+        "x": 14,
+        "y": 14,
+        "blur": 0,
+        "spread": 0,
+        "color": "#000000"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{headline}}",
+      "box": [
+        120,
+        290,
+        840,
+        330
+      ],
+      "font": "Anton",
+      "size": [
+        60,
+        170
+      ],
+      "weight": 400,
+      "color": "#000000",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.0,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        120,
+        640,
+        240,
+        8
+      ],
+      "fill": "#000000",
+      "radius": 0
+    },
+    {
+      "type": "text",
+      "value": "{{sub}}",
+      "box": [
+        120,
+        665,
+        840,
+        110
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        26,
+        38
+      ],
+      "weight": 700,
+      "color": "#000000",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        70,
+        860,
+        560,
+        124
+      ],
+      "fill": "#6ee7b7",
+      "radius": 62,
+      "outline": {
+        "width": 7,
+        "color": "#000000"
+      },
+      "shadow": {
+        "x": 14,
+        "y": 14,
+        "blur": 0,
+        "spread": 0,
+        "color": "#000000"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{cta}} →",
+      "box": [
+        70,
+        860,
+        560,
+        124
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        28,
+        42
+      ],
+      "weight": 700,
+      "color": "#000000",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "path",
+      "box": [
+        880,
+        130,
+        130,
+        130
+      ],
+      "fill": "#000000",
+      "d": "M50 0 L61 35 L98 35 L69 56 L80 91 L50 70 L20 91 L31 56 L2 35 L39 35Z",
+      "viewbox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rotation": 14
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        780,
+        790,
+        230,
+        230
+      ],
+      "fill": "#ff5c8a",
+      "outline": {
+        "width": 7,
+        "color": "#000000"
+      },
+      "shadow": {
+        "x": 10,
+        "y": 10,
+        "blur": 0,
+        "spread": 0,
+        "color": "#000000"
+      },
+      "rotation": -12
+    },
+    {
+      "type": "text",
+      "value": "NEW!",
+      "box": [
+        780,
+        790,
+        230,
+        230
+      ],
+      "font": "Anton",
+      "size": 84,
+      "weight": 400,
+      "color": "#000000",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "rotation": -12
+    }
+  ]
+}

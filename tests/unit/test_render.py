@@ -579,8 +579,9 @@ async def test_static_validation_and_schema(box: Container) -> None:
 
 
 async def test_seeding_is_idempotent(box: Container) -> None:
-    assert box.service.seed_presets(box.settings.presets_dir) == 1
-    assert [p["name"] for p in box.service.list_presets()] == ["code-story"]
+    n = len(list(box.settings.presets_dir.glob("*.json")))
+    assert n >= 1 and box.service.seed_presets(box.settings.presets_dir) == n
+    assert "code-story" in [p["name"] for p in box.service.list_presets()]
     assert box.service.seed_presets(box.settings.presets_dir) == 0
 
 

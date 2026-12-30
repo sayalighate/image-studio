@@ -65,6 +65,7 @@ python scripts/bench.py                             # render latency
 | Task | Location |
 | --- | --- |
 | New layer type | `models.py` (add to `Layer` union), `html.py` (builder + `build` match), `render.html.j2`, tests |
+| New example preset | `presets/<name>.json` (needs a default for every variable, no render warnings; `tests/unit/test_examples.py` checks both and the expected list), then regenerate `docs/examples.jpg` |
 | New importer | `app/importers/<name>.py`, dispatch in `dispatch.py`, report unsupported properties, tests |
 | New REST route | `app/api/routes.py` calling a `Service` method |
 | New MCP tool | `app/mcp/server.py` calling a `Service` method |

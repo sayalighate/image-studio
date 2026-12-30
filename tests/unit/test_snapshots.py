@@ -8,6 +8,7 @@ Without a baseline for the current platform a test is skipped, not passed silent
 from __future__ import annotations
 
 import io
+import json
 import os
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Any
 import pytest
 from PIL import Image, ImageChops
 
+from app.core.config import ROOT
 from app.core.container import Container
 from tests.conftest import code_story_def
 from tests.unit.test_render import KITCHEN, png_data_uri
@@ -44,7 +46,14 @@ def compare(name: str, data: bytes) -> None:
     assert ratio <= MAX_DIFF_RATIO, f"{name}: {ratio:.4%} of pixels differ (limit {MAX_DIFF_RATIO:.2%})"
 
 
+def example(name: str) -> dict[str, Any]:
+    return json.loads((ROOT / "presets" / f"{name}.json").read_text(encoding="utf-8"))  # type: ignore[no-any-return]
+
+
 CASES: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
+    "example-aurora-quote": (example("aurora-quote"), {}),
+    "example-synthwave-story": (example("synthwave-story"), {}),
+    "example-neo-brutalist": (example("neo-brutalist-announcement"), {}),
     "code-story": (
         code_story_def(),
         {

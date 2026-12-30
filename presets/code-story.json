@@ -2,15 +2,54 @@
   "name": "code-story",
   "version": 1,
   "description": "Vertical code story with a title and a highlighted snippet.",
-  "canvas": {"width": 1080, "height": 1920, "background": "#0f172a"},
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "background": "#0f172a"
+  },
   "variables": {
-    "title": {"type": "string", "required": true, "max": 80},
-    "code": {"type": "string", "required": true}
+    "title": {
+      "type": "string",
+      "required": true,
+      "max": 80,
+      "default": "Ship small, ship often"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "default": "def greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"world\"))\n"
+    }
   },
   "layers": [
-    {"type": "text", "value": "{{title}}", "box": [80, 160, 920, 240],
-     "font": "Inter", "size": [40, 88], "weight": 700, "color": "#ffffff", "align": "center"},
-    {"type": "code", "value": "{{code}}", "box": [80, 460, 920, 1100],
-     "language": "python", "theme": "monokai"}
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        80,
+        160,
+        920,
+        240
+      ],
+      "font": "Inter",
+      "size": [
+        40,
+        88
+      ],
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "center"
+    },
+    {
+      "type": "code",
+      "value": "{{code}}",
+      "box": [
+        80,
+        460,
+        920,
+        1100
+      ],
+      "language": "python",
+      "theme": "monokai"
+    }
   ]
 }

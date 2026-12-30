@@ -1,0 +1,577 @@
+{
+  "name": "event-ticket",
+  "version": 1,
+  "description": "Event ticket with a perforated stub and QR code (1600x900).",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "background": {
+      "kind": "linear",
+      "angle": 135,
+      "stops": [
+        {
+          "color": "#12002b",
+          "at": 0
+        },
+        {
+          "color": "#2a0a5e",
+          "at": 1
+        }
+      ]
+    }
+  },
+  "variables": {
+    "event": {
+      "type": "string",
+      "required": true,
+      "default": "Future Fest",
+      "max": 24
+    },
+    "date": {
+      "type": "string",
+      "required": true,
+      "default": "Sat 12 Sep 2026 · 19:00",
+      "max": 40
+    },
+    "venue": {
+      "type": "string",
+      "required": true,
+      "default": "Grand Hall, Berlin",
+      "max": 40
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "default": "Alex Johnson",
+      "max": 30
+    },
+    "ticket_id": {
+      "type": "string",
+      "required": true,
+      "default": "FF-26-004217",
+      "max": 20
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "default": "https://example.com/ticket/FF-26-004217",
+      "max": 120
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        1000,
+        -200,
+        700,
+        600
+      ],
+      "fill": "#c026d3",
+      "filters": {
+        "blur": 150
+      },
+      "opacity": 0.5,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -200,
+        600,
+        700,
+        600
+      ],
+      "fill": "#2563eb",
+      "filters": {
+        "blur": 150
+      },
+      "opacity": 0.45,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        100,
+        120,
+        1400,
+        660
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 120,
+        "stops": [
+          {
+            "color": "#ffb347",
+            "at": 0
+          },
+          {
+            "color": "#ff5e62",
+            "at": 0.6
+          },
+          {
+            "color": "#c2185b",
+            "at": 1
+          }
+        ]
+      },
+      "radius": 44,
+      "shadow": {
+        "x": 0,
+        "y": 40,
+        "blur": 90,
+        "color": "rgba(0,0,0,0.5)"
+      }
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        1050,
+        70,
+        100,
+        100
+      ],
+      "fill": "#1a0540"
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        1050,
+        730,
+        100,
+        100
+      ],
+      "fill": "#1a0540"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        150,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        180,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        210,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        240,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        270,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        300,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        330,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        360,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        390,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        420,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        450,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        480,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        510,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        540,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        570,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        600,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        630,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        660,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        690,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        720,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1098,
+        750,
+        4,
+        16
+      ],
+      "fill": "rgba(20,5,60,0.35)",
+      "radius": 2
+    },
+    {
+      "type": "text",
+      "value": "Admit one",
+      "box": [
+        160,
+        170,
+        600,
+        40
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 700,
+      "color": "rgba(20,5,60,0.75)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2,
+      "letter_spacing": 10,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "{{event}}",
+      "box": [
+        160,
+        230,
+        880,
+        300
+      ],
+      "font": "Anton",
+      "size": [
+        120,
+        250
+      ],
+      "weight": 400,
+      "color": "#14053c",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 0.95,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        160,
+        560,
+        120,
+        6
+      ],
+      "fill": "#14053c",
+      "radius": 0
+    },
+    {
+      "type": "text",
+      "value": "{{date}}",
+      "box": [
+        160,
+        590,
+        880,
+        60
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        30,
+        44
+      ],
+      "weight": 700,
+      "color": "#14053c",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{venue}}",
+      "box": [
+        160,
+        650,
+        880,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        26,
+        36
+      ],
+      "weight": 500,
+      "color": "rgba(20,5,60,0.8)",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{name}}",
+      "box": [
+        160,
+        710,
+        880,
+        44
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 700,
+      "color": "#14053c",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 3,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1190,
+        190,
+        270,
+        270
+      ],
+      "fill": "#ffffff",
+      "radius": 30
+    },
+    {
+      "type": "qr",
+      "value": "{{url}}",
+      "box": [
+        1210,
+        210,
+        230,
+        230
+      ],
+      "fg": "#14053c",
+      "bg": "#ffffff",
+      "border": 0
+    },
+    {
+      "type": "text",
+      "value": "{{ticket_id}}",
+      "box": [
+        1170,
+        490,
+        310,
+        50
+      ],
+      "font": "JetBrains Mono",
+      "size": [
+        18,
+        28
+      ],
+      "weight": 700,
+      "color": "#14053c",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "Scan at the door",
+      "box": [
+        1170,
+        540,
+        310,
+        40
+      ],
+      "font": "Space Grotesk",
+      "size": 22,
+      "weight": 400,
+      "color": "rgba(20,5,60,0.7)",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ]
+}

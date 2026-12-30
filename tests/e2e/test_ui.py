@@ -120,7 +120,8 @@ async def test_create_save_duplicate_delete_and_server_errors(page: Page, server
     await page.get_by_role("button", name="Delete").click()
     await expect(page.get_by_role("button", name="Open ui-copy")).to_have_count(0)
     r = httpx.get(server.url + "/v1/presets", headers={"Authorization": f"Bearer {KEY}"})
-    assert [p["name"] for p in r.json()] == ["code-story", "ui-made"]
+    names = [p["name"] for p in r.json()]
+    assert "ui-made" in names and "code-story" in names and "ui-copy" not in names
 
 
 async def test_import_shows_unsupported_report(page: Page, server: Live, tmp_path) -> None:  # type: ignore[no-untyped-def]

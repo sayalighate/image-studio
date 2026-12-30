@@ -1,0 +1,209 @@
+{
+  "name": "glitch-terminal",
+  "version": 1,
+  "description": "Cyber neon story: chromatic-aberration title and a terminal-style code window (1080x1920).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "background": "#05070c"
+  },
+  "variables": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Hack the planet",
+      "max": 30
+    },
+    "filename": {
+      "type": "string",
+      "required": true,
+      "default": "~/deploy.sh",
+      "max": 40
+    },
+    "language": {
+      "type": "string",
+      "required": true,
+      "default": "bash",
+      "max": 20
+    },
+    "handle": {
+      "type": "string",
+      "required": true,
+      "default": "@yourhandle",
+      "max": 30
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "default": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"building...\"\ndocker build -t app:latest .\ndocker push registry/app:latest\n\nssh prod ./restart.sh\necho \"shipped!\"",
+      "max": 3000
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -300,
+        100,
+        800,
+        800
+      ],
+      "fill": "#00ff9d",
+      "filters": {
+        "blur": 170
+      },
+      "opacity": 0.28,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        600,
+        900,
+        800,
+        800
+      ],
+      "fill": "#ff00e6",
+      "filters": {
+        "blur": 170
+      },
+      "opacity": 0.3,
+      "bleed": true
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        51,
+        210,
+        960,
+        470
+      ],
+      "font": "Anton",
+      "size": [
+        100,
+        250
+      ],
+      "weight": 400,
+      "color": "#00e5ff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 0.95,
+      "transform": "uppercase",
+      "opacity": 0.85
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        69,
+        210,
+        960,
+        470
+      ],
+      "font": "Anton",
+      "size": [
+        100,
+        250
+      ],
+      "weight": 400,
+      "color": "#ff2bd6",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 0.95,
+      "transform": "uppercase",
+      "opacity": 0.85
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        60,
+        210,
+        960,
+        470
+      ],
+      "font": "Anton",
+      "size": [
+        100,
+        250
+      ],
+      "weight": 400,
+      "color": "#ffffff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 0.95,
+      "transform": "uppercase",
+      "opacity": 1.0
+    },
+    {
+      "type": "text",
+      "value": "// {{handle}}",
+      "box": [
+        60,
+        720,
+        960,
+        60
+      ],
+      "font": "JetBrains Mono",
+      "size": 34,
+      "weight": 600,
+      "color": "#39ff14",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 2
+    },
+    {
+      "type": "code",
+      "value": "{{code}}",
+      "box": [
+        80,
+        860,
+        920,
+        780
+      ],
+      "language": "{{language}}",
+      "theme": "monokai",
+      "frame": "windows",
+      "title": "{{filename}}",
+      "font_size": 28,
+      "radius": 14,
+      "outline": {
+        "width": 3,
+        "color": "#39ff14"
+      },
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 60,
+        "color": "rgba(57,255,20,0.55)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "_ ship it",
+      "box": [
+        80,
+        1650,
+        920,
+        60
+      ],
+      "font": "JetBrains Mono",
+      "size": 48,
+      "weight": 700,
+      "color": "#39ff14",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ],
+  "safe_zone": {
+    "top": 200,
+    "bottom": 200,
+    "left": 40,
+    "right": 40
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "name": "editorial-cover",
+  "version": 1,
+  "description": "Magazine-style editorial cover with a serif headline and an italic accent (1080x1350).",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "background": "#f1ece2"
+  },
+  "variables": {
+    "kicker": {
+      "type": "string",
+      "required": true,
+      "default": "The design issue",
+      "max": 40
+    },
+    "issue": {
+      "type": "string",
+      "required": true,
+      "default": "07",
+      "max": 6
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "The quiet return of craft",
+      "max": 60
+    },
+    "accent": {
+      "type": "string",
+      "required": true,
+      "default": "and why it matters now",
+      "max": 50
+    },
+    "author": {
+      "type": "string",
+      "required": true,
+      "default": "By Elena Marsh",
+      "max": 40
+    },
+    "date": {
+      "type": "string",
+      "required": true,
+      "default": "Autumn 2026",
+      "max": 30
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        640,
+        820,
+        380,
+        380
+      ],
+      "fill": "#d94f2b"
+    },
+    {
+      "type": "text",
+      "value": "{{kicker}}",
+      "box": [
+        80,
+        70,
+        600,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 26,
+      "weight": 700,
+      "color": "#141414",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 6,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "No. {{issue}}",
+      "box": [
+        680,
+        70,
+        320,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 26,
+      "weight": 700,
+      "color": "#141414",
+      "align": "right",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 6,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        140,
+        920,
+        3
+      ],
+      "fill": "#141414",
+      "radius": 0
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        80,
+        190,
+        920,
+        520
+      ],
+      "font": "DM Serif Display",
+      "size": [
+        100,
+        190
+      ],
+      "weight": 400,
+      "color": "#141414",
+      "align": "left",
+      "valign": "top",
+      "line_height": 0.92,
+      "letter_spacing": -2
+    },
+    {
+      "type": "text",
+      "value": "{{accent}}",
+      "box": [
+        80,
+        730,
+        700,
+        140
+      ],
+      "font": "DM Serif Display",
+      "size": [
+        44,
+        76
+      ],
+      "weight": 400,
+      "color": "#d94f2b",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.0,
+      "italic": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        1190,
+        920,
+        3
+      ],
+      "fill": "#141414",
+      "radius": 0
+    },
+    {
+      "type": "text",
+      "value": "{{author}}",
+      "box": [
+        80,
+        1215,
+        560,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 700,
+      "color": "#141414",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 3,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "{{date}}",
+      "box": [
+        640,
+        1215,
+        360,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 500,
+      "color": "#141414",
+      "align": "right",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 3,
+      "transform": "uppercase"
+    }
+  ]
+}

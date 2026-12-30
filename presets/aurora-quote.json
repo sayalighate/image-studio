@@ -1,0 +1,203 @@
+{
+  "name": "aurora-quote",
+  "version": 1,
+  "description": "Glassmorphism quote card over a blurred aurora gradient (1080x1350).",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "background": "#06060f"
+  },
+  "variables": {
+    "quote": {
+      "type": "string",
+      "required": true,
+      "default": "The best way to predict the future is to invent it.",
+      "max": 160
+    },
+    "author": {
+      "type": "string",
+      "required": true,
+      "default": "Alan Kay",
+      "max": 40
+    },
+    "role": {
+      "type": "string",
+      "required": false,
+      "default": "Computer scientist",
+      "max": 50
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -260,
+        -180,
+        860,
+        860
+      ],
+      "fill": "#7c3aed",
+      "filters": {
+        "blur": 120
+      },
+      "opacity": 0.95,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        480,
+        40,
+        760,
+        760
+      ],
+      "fill": "#06b6d4",
+      "filters": {
+        "blur": 130
+      },
+      "opacity": 0.75,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        40,
+        760,
+        860,
+        860
+      ],
+      "fill": "#ec4899",
+      "filters": {
+        "blur": 130
+      },
+      "opacity": 0.8,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        620,
+        880,
+        640,
+        640
+      ],
+      "fill": "#4f46e5",
+      "filters": {
+        "blur": 120
+      },
+      "opacity": 0.75,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        90,
+        190,
+        900,
+        970
+      ],
+      "fill": "rgba(255,255,255,0.10)",
+      "radius": 56,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.28)"
+      },
+      "shadow": {
+        "x": 0,
+        "y": 30,
+        "blur": 80,
+        "color": "rgba(0,0,0,0.45)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "“",
+      "box": [
+        140,
+        180,
+        340,
+        400
+      ],
+      "font": "DM Serif Display",
+      "size": 300,
+      "weight": 400,
+      "color": "rgba(255,255,255,0.35)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1
+    },
+    {
+      "type": "text",
+      "value": "{{quote}}",
+      "box": [
+        150,
+        450,
+        780,
+        450
+      ],
+      "font": "DM Serif Display",
+      "size": [
+        40,
+        78
+      ],
+      "weight": 400,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.12
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        940,
+        80,
+        4
+      ],
+      "fill": "rgba(255,255,255,0.7)",
+      "radius": 0
+    },
+    {
+      "type": "text",
+      "value": "{{author}}",
+      "box": [
+        150,
+        975,
+        780,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 34,
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2,
+      "letter_spacing": 5,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "{{role}}",
+      "box": [
+        150,
+        1030,
+        780,
+        44
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 400,
+      "color": "rgba(255,255,255,0.65)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    }
+  ]
+}

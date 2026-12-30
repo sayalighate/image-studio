@@ -1,0 +1,502 @@
+{
+  "name": "podcast-cover",
+  "version": 1,
+  "description": "Bold podcast / episode cover with a waveform and giant condensed type (1080x1080).",
+  "canvas": {
+    "width": 1080,
+    "height": 1080,
+    "background": "#0c0c0c"
+  },
+  "variables": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Shipping Fast Without Breaking Things",
+      "max": 60
+    },
+    "episode": {
+      "type": "string",
+      "required": true,
+      "default": "42",
+      "max": 4
+    },
+    "host": {
+      "type": "string",
+      "required": true,
+      "default": "With Sam Rivera",
+      "max": 40
+    },
+    "guest": {
+      "type": "string",
+      "required": false,
+      "default": "Guest: Priya Nair, CTO",
+      "max": 50
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        560,
+        -300,
+        800,
+        800
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 135,
+        "stops": [
+          {
+            "color": "#ff6a00",
+            "at": 0
+          },
+          {
+            "color": "#ff2d55",
+            "at": 1
+          }
+        ]
+      },
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -260,
+        760,
+        520,
+        520
+      ],
+      "fill": "#1f1f1f",
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        70,
+        80,
+        230,
+        70
+      ],
+      "fill": "#ffffff",
+      "radius": 35
+    },
+    {
+      "type": "text",
+      "value": "Episode {{episode}}",
+      "box": [
+        70,
+        80,
+        230,
+        70
+      ],
+      "font": "Space Grotesk",
+      "size": 30,
+      "weight": 700,
+      "color": "#0c0c0c",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 1,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        70,
+        190,
+        940,
+        480
+      ],
+      "font": "Anton",
+      "size": [
+        80,
+        200
+      ],
+      "weight": 400,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "top",
+      "line_height": 0.98,
+      "transform": "uppercase"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        87,
+        741,
+        22,
+        99
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        121,
+        716,
+        22,
+        148
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        155,
+        670,
+        22,
+        240
+      ],
+      "fill": "#ff4d00",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        189,
+        689,
+        22,
+        202
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        223,
+        675,
+        22,
+        231
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        257,
+        739,
+        22,
+        103
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        291,
+        724,
+        22,
+        132
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        325,
+        710,
+        22,
+        161
+      ],
+      "fill": "#ff4d00",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        359,
+        668,
+        22,
+        245
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        393,
+        678,
+        22,
+        225
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        427,
+        691,
+        22,
+        198
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        461,
+        727,
+        22,
+        127
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        495,
+        727,
+        22,
+        126
+      ],
+      "fill": "#ff4d00",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        529,
+        682,
+        22,
+        217
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        563,
+        685,
+        22,
+        211
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        597,
+        667,
+        22,
+        247
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        631,
+        724,
+        22,
+        133
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        665,
+        730,
+        22,
+        121
+      ],
+      "fill": "#ff4d00",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        699,
+        730,
+        22,
+        121
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        733,
+        673,
+        22,
+        235
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        767,
+        680,
+        22,
+        220
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        801,
+        677,
+        22,
+        226
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        835,
+        714,
+        22,
+        153
+      ],
+      "fill": "#ff4d00",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        869,
+        740,
+        22,
+        100
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        903,
+        697,
+        22,
+        186
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        937,
+        685,
+        22,
+        211
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        971,
+        663,
+        22,
+        254
+      ],
+      "fill": "#ffffff",
+      "radius": 11
+    },
+    {
+      "type": "text",
+      "value": "{{host}}",
+      "box": [
+        70,
+        940,
+        600,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 34,
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{guest}}",
+      "box": [
+        70,
+        990,
+        760,
+        44
+      ],
+      "font": "Space Grotesk",
+      "size": 28,
+      "weight": 400,
+      "color": "rgba(255,255,255,0.65)",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "▶",
+      "box": [
+        900,
+        930,
+        110,
+        110
+      ],
+      "font": "Inter",
+      "size": 70,
+      "weight": 400,
+      "color": "#ff4d00",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "name": "code-carousel",
+  "version": 1,
+  "description": "Code snippet carousel: long code splits into several 1080x1350 slides (download as ZIP or PDF).",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "background": {
+      "kind": "linear",
+      "angle": 135,
+      "stops": [
+        {
+          "color": "#4f46e5",
+          "at": 0
+        },
+        {
+          "color": "#9333ea",
+          "at": 0.55
+        },
+        {
+          "color": "#ec4899",
+          "at": 1
+        }
+      ]
+    }
+  },
+  "variables": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Debounce in 10 lines",
+      "max": 60
+    },
+    "filename": {
+      "type": "string",
+      "required": true,
+      "default": "debounce.js",
+      "max": 40
+    },
+    "language": {
+      "type": "string",
+      "required": true,
+      "default": "javascript",
+      "max": 30
+    },
+    "highlight": {
+      "type": "string",
+      "required": false,
+      "default": "3-5",
+      "max": 20
+    },
+    "handle": {
+      "type": "string",
+      "required": true,
+      "default": "@yourhandle",
+      "max": 30
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "default": "function debounce(fn, wait = 200) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n}\n\nconst onSearch = debounce((q) => {\n  fetch(`/api?q=${q}`);\n}, 300);\n\ninput.addEventListener('input', (e) => {\n  onSearch(e.target.value);\n});",
+      "max": 6000
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -200,
+        -200,
+        700,
+        700
+      ],
+      "fill": "#22d3ee",
+      "filters": {
+        "blur": 150
+      },
+      "opacity": 0.35,
+      "bleed": true
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        80,
+        70,
+        920,
+        130
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        36,
+        62
+      ],
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.1
+    },
+    {
+      "type": "code",
+      "value": "{{code}}",
+      "box": [
+        80,
+        230,
+        920,
+        900
+      ],
+      "language": "{{language}}",
+      "theme": "dracula",
+      "frame": "macos",
+      "title": "{{filename}}",
+      "highlight_lines": [
+        "{{highlight}}"
+      ],
+      "font_size": 27,
+      "line_height": 1.5,
+      "radius": 28,
+      "carousel": true,
+      "shadow": {
+        "x": 0,
+        "y": 40,
+        "blur": 90,
+        "color": "rgba(0,0,0,0.5)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{handle}}",
+      "box": [
+        80,
+        1190,
+        520,
+        60
+      ],
+      "font": "Space Grotesk",
+      "size": 32,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.9)",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{slide}} / {{slides}}   →",
+      "box": [
+        640,
+        1190,
+        360,
+        60
+      ],
+      "font": "Space Grotesk",
+      "size": 32,
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "right",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ]
+}

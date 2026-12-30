@@ -1,0 +1,230 @@
+{
+  "name": "testimonial-soft",
+  "version": 1,
+  "description": "Soft pastel testimonial card with a five-star rating (1080x1080).",
+  "canvas": {
+    "width": 1080,
+    "height": 1080,
+    "background": {
+      "kind": "linear",
+      "angle": 160,
+      "stops": [
+        {
+          "color": "#fdf2f8",
+          "at": 0
+        },
+        {
+          "color": "#ede9fe",
+          "at": 1
+        }
+      ]
+    }
+  },
+  "variables": {
+    "quote": {
+      "type": "string",
+      "required": true,
+      "default": "We cut our reporting time from two days to ten minutes. I can't imagine going back.",
+      "max": 200
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "default": "Jordan Lee",
+      "max": 30
+    },
+    "role": {
+      "type": "string",
+      "required": true,
+      "default": "Head of Growth, Northwind",
+      "max": 50
+    },
+    "initials": {
+      "type": "string",
+      "required": true,
+      "default": "JL",
+      "max": 3
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -150,
+        -150,
+        560,
+        560
+      ],
+      "fill": "#f9a8d4",
+      "filters": {
+        "blur": 110
+      },
+      "opacity": 0.8,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        700,
+        700,
+        560,
+        560
+      ],
+      "fill": "#c4b5fd",
+      "filters": {
+        "blur": 110
+      },
+      "opacity": 0.85,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        650,
+        -100,
+        400,
+        400
+      ],
+      "fill": "#a7f3d0",
+      "filters": {
+        "blur": 100
+      },
+      "opacity": 0.7,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        90,
+        130,
+        900,
+        820
+      ],
+      "fill": "#ffffff",
+      "radius": 64,
+      "shadow": {
+        "x": 0,
+        "y": 40,
+        "blur": 100,
+        "color": "rgba(124,58,237,0.22)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "★★★★★",
+      "box": [
+        150,
+        190,
+        600,
+        110
+      ],
+      "font": "Inter",
+      "size": 84,
+      "weight": 400,
+      "color": "#f59e0b",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 6
+    },
+    {
+      "type": "text",
+      "value": "{{quote}}",
+      "box": [
+        150,
+        330,
+        780,
+        380
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        30,
+        58
+      ],
+      "weight": 600,
+      "color": "#1f2937",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.22
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        150,
+        770,
+        120,
+        120
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 135,
+        "stops": [
+          {
+            "color": "#ec4899",
+            "at": 0
+          },
+          {
+            "color": "#8b5cf6",
+            "at": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{initials}}",
+      "box": [
+        150,
+        770,
+        120,
+        120
+      ],
+      "font": "Space Grotesk",
+      "size": 44,
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{name}}",
+      "box": [
+        300,
+        780,
+        640,
+        50
+      ],
+      "font": "Space Grotesk",
+      "size": 36,
+      "weight": 700,
+      "color": "#111827",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{role}}",
+      "box": [
+        300,
+        832,
+        640,
+        44
+      ],
+      "font": "Space Grotesk",
+      "size": 26,
+      "weight": 400,
+      "color": "#6b7280",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ]
+}

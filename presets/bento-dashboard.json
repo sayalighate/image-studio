@@ -1,0 +1,470 @@
+{
+  "name": "bento-dashboard",
+  "version": 1,
+  "description": "Bento-grid metrics dashboard with charts (1600x900).",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "background": "#08080d"
+  },
+  "variables": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Q3 growth report",
+      "max": 40
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true,
+      "default": "Everything moved up and to the right.",
+      "max": 80
+    },
+    "m1_label": {
+      "type": "string",
+      "required": true,
+      "default": "Monthly revenue",
+      "max": 30
+    },
+    "m1_value": {
+      "type": "string",
+      "required": true,
+      "default": "$48.2k",
+      "max": 10
+    },
+    "m1_delta": {
+      "type": "string",
+      "required": true,
+      "default": "+23%",
+      "max": 8
+    },
+    "m2_label": {
+      "type": "string",
+      "required": true,
+      "default": "New customers",
+      "max": 30
+    },
+    "m2_value": {
+      "type": "string",
+      "required": true,
+      "default": "1,284",
+      "max": 10
+    },
+    "bars": {
+      "type": "string",
+      "required": true,
+      "default": "Mon:42,Tue:58,Wed:51,Thu:74,Fri:66,Sat:38,Sun:29",
+      "max": 300
+    },
+    "trend": {
+      "type": "string",
+      "required": true,
+      "default": "Jan:12,Feb:19,Mar:17,Apr:28,May:34,Jun:48",
+      "max": 300
+    },
+    "split": {
+      "type": "string",
+      "required": true,
+      "default": "Direct:45,Social:30,Search:25",
+      "max": 200
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -200,
+        -250,
+        700,
+        600
+      ],
+      "fill": "#4c1d95",
+      "filters": {
+        "blur": 160
+      },
+      "opacity": 0.55,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        1100,
+        600,
+        700,
+        600
+      ],
+      "fill": "#9d174d",
+      "filters": {
+        "blur": 170
+      },
+      "opacity": 0.45,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        40,
+        40,
+        520,
+        380
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 135,
+        "stops": [
+          {
+            "color": "#6d28d9",
+            "at": 0
+          },
+          {
+            "color": "#2563eb",
+            "at": 1
+          }
+        ]
+      },
+      "radius": 40
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        80,
+        80,
+        440,
+        200
+      ],
+      "font": "Syne",
+      "size": [
+        36,
+        64
+      ],
+      "weight": 800,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.05
+    },
+    {
+      "type": "text",
+      "value": "{{subtitle}}",
+      "box": [
+        80,
+        300,
+        440,
+        90
+      ],
+      "font": "Inter",
+      "size": [
+        22,
+        28
+      ],
+      "weight": 400,
+      "color": "rgba(255,255,255,0.8)",
+      "align": "left",
+      "valign": "bottom",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        584,
+        40,
+        460,
+        380
+      ],
+      "fill": "#13131c",
+      "radius": 40,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.08)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{m1_label}}",
+      "box": [
+        624,
+        80,
+        380,
+        40
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.55)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{m1_value}}",
+      "box": [
+        624,
+        140,
+        380,
+        170
+      ],
+      "font": "Syne",
+      "size": [
+        48,
+        120
+      ],
+      "weight": 800,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        624,
+        330,
+        130,
+        52
+      ],
+      "fill": "rgba(52,211,153,0.18)",
+      "radius": 26
+    },
+    {
+      "type": "text",
+      "value": "{{m1_delta}}",
+      "box": [
+        624,
+        330,
+        130,
+        52
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 700,
+      "color": "#34d399",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1068,
+        40,
+        492,
+        380
+      ],
+      "fill": "#13131c",
+      "radius": 40,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.08)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "This week",
+      "box": [
+        1108,
+        80,
+        300,
+        40
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.55)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "chart",
+      "kind": "bar",
+      "box": [
+        1088,
+        130,
+        452,
+        270
+      ],
+      "data": "{{bars}}",
+      "font": "Inter",
+      "font_size": 20,
+      "show_values": false,
+      "colors": [
+        "#a78bfa"
+      ],
+      "text_color": "rgba(255,255,255,0.6)"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        40,
+        444,
+        760,
+        416
+      ],
+      "fill": "#13131c",
+      "radius": 40,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.08)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "Revenue trend",
+      "box": [
+        80,
+        484,
+        300,
+        40
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.55)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "chart",
+      "kind": "line",
+      "box": [
+        70,
+        530,
+        700,
+        310
+      ],
+      "data": "{{trend}}",
+      "font": "Inter",
+      "font_size": 22,
+      "show_values": true,
+      "colors": [
+        "#22d3ee"
+      ],
+      "text_color": "rgba(255,255,255,0.7)"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        824,
+        444,
+        360,
+        416
+      ],
+      "fill": "#13131c",
+      "radius": 40,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.08)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "Traffic split",
+      "box": [
+        864,
+        484,
+        300,
+        40
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.55)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "chart",
+      "kind": "donut",
+      "box": [
+        844,
+        540,
+        330,
+        300
+      ],
+      "data": "{{split}}",
+      "font": "Inter",
+      "font_size": 18,
+      "show_values": false,
+      "colors": [
+        "#f472b6",
+        "#a78bfa",
+        "#22d3ee"
+      ],
+      "text_color": "rgba(255,255,255,0.75)"
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        1208,
+        444,
+        352,
+        416
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 150,
+        "stops": [
+          {
+            "color": "#ec4899",
+            "at": 0
+          },
+          {
+            "color": "#f97316",
+            "at": 1
+          }
+        ]
+      },
+      "radius": 40
+    },
+    {
+      "type": "text",
+      "value": "{{m2_label}}",
+      "box": [
+        1248,
+        484,
+        280,
+        40
+      ],
+      "font": "Inter",
+      "size": 26,
+      "weight": 600,
+      "color": "rgba(255,255,255,0.85)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "{{m2_value}}",
+      "box": [
+        1248,
+        560,
+        290,
+        220
+      ],
+      "font": "Syne",
+      "size": [
+        60,
+        110
+      ],
+      "weight": 800,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    }
+  ]
+}

@@ -7,7 +7,8 @@ pixels. No AI or LLM runs at render time.
 - Sizes: 1080x1080, 1080x1350, 1080x1920, 1600x900
 - Layers: background, image, text (auto-fit), code, caption, shape, QR, chart, table
 - Code: Pygments themes, window frames, line highlight, diff, carousel auto-split
-- Web UI at /ui/: presets, variables form, live preview, JSON editor, import and download
+- 12 example presets in current styles (glassmorphism, neo-brutalism, synthwave, editorial, glitch, bento)
+- Web UI at `/ui/`: presets, variables form, live preview, JSON editor, import and download
 - Importers: PSD, SVG, Figma API, XMP, CUBE (each reports unsupported properties)
 - Automation: magic resize, CSV/JSON/RSS batch, watch folder, cron schedules, signed webhooks
 
@@ -26,8 +27,40 @@ Or run the tests: `python -m pytest --cov` (needs Chromium).
 Settings come from `STUDIO_*` environment variables or a `.env` file (see `.env.example`). Keys can also be set with
 `STUDIO_API_KEYS=key1,key2` (plaintext or `sha256:<hex>`). With no keys configured every `/v1` call and `/mcp` is refused.
 
-## Web UI
+## Example presets
 
+Twelve ready-made presets in `presets/` are installed on first start (existing presets are never overwritten). Each one renders
+from its defaults, so open it in the UI and just edit the variables.
+
+![Example presets](docs/examples.jpg)
+
+| Preset | Style | Size | Variables |
+| --- | --- | --- | --- |
+| `aurora-quote` | glassmorphism card on a blurred aurora gradient, serif quote | 1080x1350 | quote, author, role |
+| `neo-brutalist-announcement` | thick outlines, hard shadows, loud colours, sticker | 1080x1080 | tag, headline, sub, cta |
+| `synthwave-story` | retro sunset with a perspective grid, neon glow | 1080x1920 | title, subtitle, date, place |
+| `editorial-cover` | magazine cover: serif headline, italic accent, rules | 1080x1350 | kicker, issue, title, accent, author, date |
+| `glitch-terminal` | cyber neon story, chromatic-aberration title, terminal window | 1080x1920 | title, code, language, filename, handle |
+| `podcast-cover` | giant condensed type, waveform, bold orange | 1080x1080 | title, episode, host, guest |
+| `testimonial-soft` | soft pastel card, five stars, avatar | 1080x1080 | quote, name, role, initials |
+| `launch-mesh` | product launch on a warm mesh gradient, glass chips, QR code | 1080x1350 | badge, product, tagline, f1-f3, url, url_label |
+| `event-ticket` | perforated ticket with QR code | 1600x900 | event, date, venue, name, ticket_id, url |
+| `bento-dashboard` | bento grid with bar, line and donut charts | 1600x900 | title, subtitle, m1_*, m2_*, bars, trend, split |
+| `code-carousel` | gradient background, macOS code window, splits into slides | 1080x1350 | title, code, language, filename, highlight, handle |
+| `code-story` | the spec example: title and highlighted Python snippet | 1080x1920 | title, code |
+
+How they are built (use the same tricks in your own presets):
+
+- **Blurred colour blobs** are `ellipse` shapes with `filters.blur` (up to 300) and `bleed: true`, which silences the canvas and safe-zone warnings
+  for layers that are meant to run off the edge.
+- **Glass** is a rounded rectangle with a translucent fill, a 2 px translucent `outline` and a large soft `shadow`.
+- **Hard shadows** (neo-brutalism) are `shadow` with `blur: 0` and an offset; **glow** is a `shadow` with no offset and a large blur, also on text.
+- **Chromatic aberration** is the same text layer three times, offset left and right in cyan and magenta.
+- **Uppercase and letter-spacing** use `transform: "uppercase"` and `letter_spacing`, so poster type does not need pre-processed text.
+- **Charts and tables** take their data from variables as text such as `"Mon:42,Tue:58"`, JSON or CSV.
+- Presets use the bundled fonts: Inter, JetBrains Mono, Space Grotesk, Syne, Anton and DM Serif Display.
+
+## Web UI
 A React + TypeScript app served by the same server at `/ui/` (the root `/` redirects there). Behind a path prefix it is
 `https://<host>/<prefix>/ui/`, for example `https://v1nay.duckdns.org/studio/ui/`.
 
@@ -274,7 +307,7 @@ curl ... -d '{"variables":{...},"size":"1080x1350","format":"webp"}' $BASE/v1/re
 curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d @my-preset.json $BASE/v1/presets
 ```
 
-Open the web UI at https://v1nay.duckdns.org/studio/ui/ and sign in with the same key.
+Open the web UI at `https://v1nay.duckdns.org/studio/ui/` and sign in with the same key.
 
 Behind a path prefix, MCP clients use `https://v1nay.duckdns.org/studio/mcp`:
 
@@ -313,5 +346,5 @@ See `AGENTS.md` (architecture and conventions), `CONTRIBUTING.md` and `CHANGELOG
 
 ## Fonts and licences
 
-Inter and JetBrains Mono (SIL OFL 1.1, licence files in `fonts/`) are bundled. Noto Color Emoji is installed in the Docker image from apt;
+Inter, JetBrains Mono, Space Grotesk, Syne, Anton and DM Serif Display (SIL OFL 1.1, licence files in `fonts/`) are bundled. Noto Color Emoji is installed in the Docker image from apt;
 locally run `python scripts/fetch_fonts.py` or Chromium uses the system emoji font.

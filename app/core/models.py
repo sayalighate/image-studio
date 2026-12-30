@@ -46,7 +46,7 @@ class Outline(Strict):
 
 
 class Filters(Strict):
-    blur: float = Field(0, ge=0, le=100)
+    blur: float = Field(0, ge=0, le=300)
     brightness: float = Field(1, ge=0, le=5)
     contrast: float = Field(1, ge=0, le=5)
     saturate: float = Field(1, ge=0, le=5)
@@ -69,6 +69,7 @@ class LayerBase(Strict):
     rotation: float = Field(0.0, ge=-360, le=360)
     visible: bool = True
     locked: bool = False
+    bleed: bool = False  # decorative: may extend past the canvas or safe zone without a warning
     shadow: Shadow | None = None
     outline: Outline | None = None
     filters: Filters | None = None
@@ -97,6 +98,7 @@ class TextLayer(LayerBase):
     size: int | tuple[int, int] = 48
     weight: int = Field(400, ge=100, le=900)
     italic: bool = False
+    transform: Literal["none", "uppercase", "lowercase", "capitalize"] = "none"
     color: str = "#ffffff"
     align: Literal["left", "center", "right", "justify"] = "left"
     valign: Literal["top", "middle", "bottom"] = "top"

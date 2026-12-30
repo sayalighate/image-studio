@@ -142,13 +142,15 @@ class Builder:
     # -------------------------------------------------------------- layers
     def text(self, layer: TextLayer, idx: int) -> dict[str, Any]:
         f = f"layers[{idx}]"
-        family = self._use_font(layer.font, layer.value, f"{f}.font")
+        sample = layer.value.upper() if layer.transform == "uppercase" else layer.value
+        family = self._use_font(layer.font, sample, f"{f}.font")
         lo, hi = (layer.size, layer.size) if isinstance(layer.size, int) else layer.size
         is_caption = isinstance(layer, CaptionLayer)
         fit = [
             f"font-family:'{family}',{EMOJI_STACK}",
             f"font-weight:{layer.weight}",
             f"font-style:{'italic' if layer.italic else 'normal'}",
+            f"text-transform:{layer.transform}",
             f"color:{css.color(layer.color, f'{f}.color')}",
             f"text-align:{layer.align}",
             f"line-height:{css.num(layer.line_height)}",
@@ -302,6 +304,8 @@ class Builder:
         fill = layer.fill if layer.fill is not None else "transparent"
         if layer.kind in {"rect", "ellipse"}:
             radius = "50%" if layer.kind == "ellipse" else _px(layer.radius)
+            # the outer box carries shadow and outline, so it needs the same rounding as the fill
+            base["outer"] += f"border-radius:{radius};"
             base["inner"] = f"background:{css.fill(fill, f'{f}.fill')};border-radius:{radius};" + self._inner_mask(
                 layer
             )
@@ -404,7 +408,7 @@ class Builder:
         cw, ch = self.preset.canvas.width, self.preset.canvas.height
         x, y, w, h = layer.box
         f = f"layers[{idx}].box"
-        if layer.type == "background":
+        if layer.type == "background" or layer.bleed:
             return
         if x < 0 or y < 0 or x + w > cw or y + h > ch:
             self.warnings.append({"code": "outside_canvas", "message": "layer extends beyond the canvas", "field": f})

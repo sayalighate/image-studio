@@ -6,10 +6,15 @@ versions follow [SemVer](https://semver.org).
 ## [Unreleased]
 
 ### Added
+- 11 example presets (aurora glass quote, neo-brutalist announcement, synthwave story, editorial cover, glitch terminal, podcast cover, soft testimonial, launch mesh, event ticket, bento dashboard, code carousel); `code-story` now has default values. Gallery in `docs/examples.jpg`.
+- Fonts: Space Grotesk, Syne, Anton, DM Serif Display (OFL).
+- Text layers: `transform` (uppercase, lowercase, capitalize). Layers: `bleed` flag for decorative layers that may leave the canvas or safe zone without a warning.
+- Blur filter limit raised from 100 to 300; empty entries in `highlight_lines` are ignored.
 - Web UI (React, TypeScript, Vite) at `/ui/`: preset list, variables form, live preview, JSON editor, import with unsupported-property report, save with versions, duplicate, export, delete and download. Vitest unit tests, ESLint, Prettier, and a Playwright browser test.
 - `deploy/run-shared-host.sh` and README sections for running behind an existing reverse proxy on a small host, using and updating the hosted instance.
 
 ### Fixed
+- Shadows and outlines on ellipses and rounded rectangles were drawn as squares; they now follow the shape (`RENDERER_VERSION` 2).
 - Docker image: install `python3-venv`, and install the package in editable mode so templates, fonts and presets resolve.
 - CI: `pip-audit` no longer uses `--strict` (it failed on the project's own editable install).
 

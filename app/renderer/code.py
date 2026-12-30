@@ -74,6 +74,8 @@ def theme_info(name: str) -> ThemeInfo:
 def parse_highlight(spec: list[int | str], total: int, field: str) -> set[int]:
     out: set[int] = set()
     for item in spec:
+        if isinstance(item, str) and not item.strip():
+            continue  # an empty optional {{variable}}
         try:
             if isinstance(item, int):
                 lo = hi = item

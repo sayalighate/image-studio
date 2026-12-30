@@ -111,17 +111,17 @@ async def test_rest_mcp_and_cli_produce_the_same_image(live: Live, tmp_path: Pat
             assert "code-story" in json.dumps([c.model_dump() for c in listed.content])
             schema = await session.call_tool("get_preset_schema", {"name": "code-story"})
             assert schema.structuredContent is not None
-            assert sorted(schema.structuredContent["variables_schema"]["required"]) == [
-                "code",
-                "title",
-            ]
+            props = schema.structuredContent["variables_schema"]["properties"]
+            assert sorted(props) == ["code", "title"]
+            assert props["title"]["default"] == "Ship small, ship often"  # variables with defaults are not required
+            assert schema.structuredContent["variables_schema"]["required"] == []
             img = await session.call_tool("render_image", {"name": "code-story", "variables": VARS})
             assert not img.isError
             mcp_bytes = base64.b64decode(img.content[0].data)  # type: ignore[union-attr]
-            bad = await session.call_tool("render_image", {"name": "code-story", "variables": {"title": "x"}})
+            bad = await session.call_tool("render_image", {"name": "code-story", "variables": {"nope": 1}})
             assert bad.isError
             err = bad.content[0].text  # type: ignore[union-attr]
-            assert "variables.code" in err
+            assert "variables.nope" in err
             created = await session.call_tool(
                 "create_preset",
                 {

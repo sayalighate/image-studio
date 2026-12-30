@@ -1,0 +1,378 @@
+{
+  "name": "launch-mesh",
+  "version": 1,
+  "description": "Product launch card on a warm mesh gradient with glass chips and a QR code (1080x1350).",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "background": "#0b0b14"
+  },
+  "variables": {
+    "badge": {
+      "type": "string",
+      "required": true,
+      "default": "Now live",
+      "max": 20
+    },
+    "product": {
+      "type": "string",
+      "required": true,
+      "default": "Pulse",
+      "max": 18
+    },
+    "tagline": {
+      "type": "string",
+      "required": true,
+      "default": "Analytics that tell you what to do next.",
+      "max": 80
+    },
+    "f1": {
+      "type": "string",
+      "required": true,
+      "default": "Real-time dashboards",
+      "max": 34
+    },
+    "f2": {
+      "type": "string",
+      "required": true,
+      "default": "Smart alerts in Slack",
+      "max": 34
+    },
+    "f3": {
+      "type": "string",
+      "required": true,
+      "default": "Free for small teams",
+      "max": 34
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "default": "https://example.com/pulse",
+      "max": 120
+    },
+    "url_label": {
+      "type": "string",
+      "required": true,
+      "default": "example.com/pulse",
+      "max": 30
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -200,
+        -150,
+        800,
+        800
+      ],
+      "fill": "#f97316",
+      "filters": {
+        "blur": 140
+      },
+      "opacity": 0.8,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        520,
+        60,
+        700,
+        700
+      ],
+      "fill": "#db2777",
+      "filters": {
+        "blur": 140
+      },
+      "opacity": 0.75,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        -100,
+        700,
+        700,
+        700
+      ],
+      "fill": "#7c3aed",
+      "filters": {
+        "blur": 150
+      },
+      "opacity": 0.7,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        600,
+        800,
+        600,
+        600
+      ],
+      "fill": "#2563eb",
+      "filters": {
+        "blur": 140
+      },
+      "opacity": 0.6,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        90,
+        220,
+        64
+      ],
+      "fill": "rgba(255,255,255,0.16)",
+      "radius": 32,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.22)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{badge}}",
+      "box": [
+        80,
+        90,
+        220,
+        64
+      ],
+      "font": "Space Grotesk",
+      "size": 26,
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 3,
+      "transform": "uppercase"
+    },
+    {
+      "type": "text",
+      "value": "{{product}}",
+      "box": [
+        80,
+        190,
+        920,
+        250
+      ],
+      "font": "Syne",
+      "size": [
+        120,
+        230
+      ],
+      "weight": 800,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 0.95,
+      "letter_spacing": -4
+    },
+    {
+      "type": "text",
+      "value": "{{tagline}}",
+      "box": [
+        80,
+        450,
+        820,
+        150
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        30,
+        48
+      ],
+      "weight": 500,
+      "color": "rgba(255,255,255,0.9)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        640,
+        800,
+        92
+      ],
+      "fill": "rgba(255,255,255,0.11)",
+      "radius": 46,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.22)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "→  {{f1}}",
+      "box": [
+        120,
+        640,
+        740,
+        92
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        24,
+        36
+      ],
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        758,
+        800,
+        92
+      ],
+      "fill": "rgba(255,255,255,0.11)",
+      "radius": 46,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.22)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "→  {{f2}}",
+      "box": [
+        120,
+        758,
+        740,
+        92
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        24,
+        36
+      ],
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        80,
+        876,
+        800,
+        92
+      ],
+      "fill": "rgba(255,255,255,0.11)",
+      "radius": 46,
+      "outline": {
+        "width": 2,
+        "color": "rgba(255,255,255,0.22)"
+      }
+    },
+    {
+      "type": "text",
+      "value": "→  {{f3}}",
+      "box": [
+        120,
+        876,
+        740,
+        92
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        24,
+        36
+      ],
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        770,
+        960,
+        230,
+        230
+      ],
+      "fill": "#ffffff",
+      "radius": 34,
+      "shadow": {
+        "x": 0,
+        "y": 24,
+        "blur": 60,
+        "color": "rgba(0,0,0,0.4)"
+      }
+    },
+    {
+      "type": "qr",
+      "value": "{{url}}",
+      "box": [
+        790,
+        980,
+        190,
+        190
+      ],
+      "fg": "#0b0b14",
+      "bg": "#ffffff",
+      "border": 0
+    },
+    {
+      "type": "text",
+      "value": "{{url_label}}",
+      "box": [
+        80,
+        1100,
+        640,
+        70
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        28,
+        44
+      ],
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "left",
+      "valign": "middle",
+      "line_height": 1.2
+    },
+    {
+      "type": "text",
+      "value": "Scan or visit",
+      "box": [
+        80,
+        1170,
+        640,
+        40
+      ],
+      "font": "Space Grotesk",
+      "size": 26,
+      "weight": 400,
+      "color": "rgba(255,255,255,0.7)",
+      "align": "left",
+      "valign": "top",
+      "line_height": 1.2
+    }
+  ]
+}

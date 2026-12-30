@@ -1,0 +1,355 @@
+{
+  "name": "synthwave-story",
+  "version": 1,
+  "description": "Retro synthwave sunset with a perspective grid for event stories (1080x1920).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "background": {
+      "kind": "linear",
+      "angle": 180,
+      "stops": [
+        {
+          "color": "#1a0033",
+          "at": 0.0
+        },
+        {
+          "color": "#3b0a6b",
+          "at": 0.42
+        },
+        {
+          "color": "#ff2e93",
+          "at": 0.76
+        },
+        {
+          "color": "#ff9e3d",
+          "at": 1.0
+        }
+      ]
+    }
+  },
+  "variables": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Night Drive",
+      "max": 24
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true,
+      "default": "Synthwave festival 2026",
+      "max": 40
+    },
+    "date": {
+      "type": "string",
+      "required": true,
+      "default": "Aug 14-16",
+      "max": 24
+    },
+    "place": {
+      "type": "string",
+      "required": true,
+      "default": "Neon Harbor, Lisbon",
+      "max": 36
+    }
+  },
+  "safe_zone": {
+    "top": 200,
+    "bottom": 220,
+    "left": 40,
+    "right": 40
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "kind": "ellipse",
+      "box": [
+        140,
+        700,
+        800,
+        800
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 180,
+        "stops": [
+          {
+            "color": "#fff176",
+            "at": 0
+          },
+          {
+            "color": "#ff9e3d",
+            "at": 0.4
+          },
+          {
+            "color": "#ff2e93",
+            "at": 1
+          }
+        ]
+      },
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 140,
+        "spread": 20,
+        "color": "rgba(255,46,147,0.65)"
+      },
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        1010,
+        780,
+        6
+      ],
+      "fill": "#791578",
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        1036,
+        780,
+        11
+      ],
+      "fill": "#821779",
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        1067,
+        780,
+        16
+      ],
+      "fill": "#8c197b",
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        1103,
+        780,
+        21
+      ],
+      "fill": "#971b7e",
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        150,
+        1144,
+        780,
+        26
+      ],
+      "fill": "#a41d80",
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        0,
+        1180,
+        1080,
+        740
+      ],
+      "fill": {
+        "kind": "linear",
+        "angle": 180,
+        "stops": [
+          {
+            "color": "#14012e",
+            "at": 0
+          },
+          {
+            "color": "#3a0b6e",
+            "at": 1
+          }
+        ]
+      },
+      "radius": 0,
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "rect",
+      "box": [
+        0,
+        1177,
+        1080,
+        6
+      ],
+      "fill": "#ff2e93",
+      "radius": 0,
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 30,
+        "color": "#ff2e93"
+      },
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "path",
+      "box": [
+        0,
+        1180,
+        1080,
+        740
+      ],
+      "fill": "rgba(255,46,147,0.85)",
+      "d": "M0 18.0H1080v3H0zM0 44.0H1080v3H0zM0 77.3H1080v3H0zM0 119.9H1080v3H0zM0 174.4H1080v3H0zM0 244.2H1080v3H0zM0 333.5H1080v3H0zM0 447.9H1080v3H0zM0 594.2H1080v3H0z",
+      "viewbox": [
+        0,
+        0,
+        1080,
+        740
+      ],
+      "bleed": true
+    },
+    {
+      "type": "shape",
+      "kind": "path",
+      "box": [
+        0,
+        1180,
+        1080,
+        740
+      ],
+      "fill": "rgba(255,46,147,0.85)",
+      "d": "M538.5 0L-2123.0 740H-2117.0L541.5 0zM538.5 0L-1933.0 740H-1927.0L541.5 0zM538.5 0L-1743.0 740H-1737.0L541.5 0zM538.5 0L-1553.0 740H-1547.0L541.5 0zM538.5 0L-1363.0 740H-1357.0L541.5 0zM538.5 0L-1173.0 740H-1167.0L541.5 0zM538.5 0L-983.0 740H-977.0L541.5 0zM538.5 0L-793.0 740H-787.0L541.5 0zM538.5 0L-603.0 740H-597.0L541.5 0zM538.5 0L-413.0 740H-407.0L541.5 0zM538.5 0L-223.0 740H-217.0L541.5 0zM538.5 0L-33.0 740H-27.0L541.5 0zM538.5 0L157.0 740H163.0L541.5 0zM538.5 0L347.0 740H353.0L541.5 0zM538.5 0L537.0 740H543.0L541.5 0zM538.5 0L727.0 740H733.0L541.5 0zM538.5 0L917.0 740H923.0L541.5 0zM538.5 0L1107.0 740H1113.0L541.5 0zM538.5 0L1297.0 740H1303.0L541.5 0zM538.5 0L1487.0 740H1493.0L541.5 0zM538.5 0L1677.0 740H1683.0L541.5 0zM538.5 0L1867.0 740H1873.0L541.5 0zM538.5 0L2057.0 740H2063.0L541.5 0zM538.5 0L2247.0 740H2253.0L541.5 0zM538.5 0L2437.0 740H2443.0L541.5 0zM538.5 0L2627.0 740H2633.0L541.5 0zM538.5 0L2817.0 740H2823.0L541.5 0zM538.5 0L3007.0 740H3013.0L541.5 0zM538.5 0L3197.0 740H3203.0L541.5 0z",
+      "viewbox": [
+        0,
+        0,
+        1080,
+        740
+      ],
+      "bleed": true
+    },
+    {
+      "type": "text",
+      "value": "{{title}}",
+      "box": [
+        60,
+        210,
+        960,
+        360
+      ],
+      "font": "Anton",
+      "size": [
+        110,
+        250
+      ],
+      "weight": 400,
+      "color": "#ffffff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 0.95,
+      "letter_spacing": 4,
+      "transform": "uppercase",
+      "outline": {
+        "width": 3,
+        "color": "#ff2e93"
+      },
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 36,
+        "color": "#ff2e93"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{subtitle}}",
+      "box": [
+        60,
+        600,
+        960,
+        70
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        26,
+        44
+      ],
+      "weight": 700,
+      "color": "#7df9ff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 10,
+      "transform": "uppercase",
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 18,
+        "color": "#7df9ff"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{date}}",
+      "box": [
+        60,
+        1540,
+        960,
+        90
+      ],
+      "font": "Space Grotesk",
+      "size": [
+        40,
+        64
+      ],
+      "weight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 3,
+      "shadow": {
+        "x": 0,
+        "y": 0,
+        "blur": 20,
+        "color": "#ff2e93"
+      }
+    },
+    {
+      "type": "text",
+      "value": "{{place}}",
+      "box": [
+        60,
+        1630,
+        960,
+        56
+      ],
+      "font": "Space Grotesk",
+      "size": 34,
+      "weight": 500,
+      "color": "rgba(255,255,255,0.8)",
+      "align": "center",
+      "valign": "middle",
+      "line_height": 1.2,
+      "letter_spacing": 6,
+      "transform": "uppercase"
+    }
+  ]
+}
