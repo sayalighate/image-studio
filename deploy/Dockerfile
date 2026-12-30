@@ -25,10 +25,12 @@ WORKDIR /app
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
+# Dependencies first: this layer is only rebuilt when pyproject.toml changes, so app updates build fast.
 COPY pyproject.toml README.md ./
+RUN python -c "import subprocess, sys, tomllib; deps = tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']; subprocess.check_call([sys.executable, '-m', 'pip', 'install', *deps])"
 COPY app ./app
 # Editable install keeps the package under /app, so templates/, fonts/ and presets/ resolve relative to it.
-RUN pip install -e .
+RUN pip install --no-deps -e .
 
 COPY templates ./templates
 COPY fonts ./fonts
