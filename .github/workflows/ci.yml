@@ -28,6 +28,25 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
+  ui:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   types:
     runs-on: ubuntu-24.04
     steps:
@@ -47,6 +66,13 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Build the web UI (the UI browser tests need it)
+        run: cd ui && npm ci && npm run build
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-color-emoji
       - run: pip install -e ".[dev]"
       - run: python -m playwright install --with-deps chromium
@@ -83,7 +109,7 @@ jobs:
 
   build:
     runs-on: ubuntu-24.04
-    needs: [lint, types, test]
+    needs: [lint, types, ui, test]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

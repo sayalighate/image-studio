@@ -1,5 +1,14 @@
 # Pinned base: Playwright's image ships the exact Chromium that matches playwright==1.66.1.
 # Keep this tag and the playwright pin in pyproject.toml in sync; snapshots depend on it.
+# Stage 1: build the web UI (Node is not needed at runtime)
+FROM node:22-alpine AS ui
+WORKDIR /ui
+COPY ui/package.json ui/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY ui ./
+RUN npm run build
+
+# Stage 2: runtime
 FROM mcr.microsoft.com/playwright/python:v1.66.1-noble AS base
 
 ENV PYTHONUNBUFFERED=1 \
@@ -24,6 +33,7 @@ RUN pip install -e .
 COPY templates ./templates
 COPY fonts ./fonts
 COPY presets ./presets
+COPY --from=ui /ui/dist ./ui/dist
 
 RUN mkdir -p /data && chown -R pwuser:pwuser /data /app
 USER pwuser

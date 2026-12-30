@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     bundled_fonts_dir: Path = ROOT / "fonts"
     presets_dir: Path = ROOT / "presets"
+    ui_dir: Path = ROOT / "ui" / "dist"  # built web UI, served at /ui when present
 
     # Secrets: comma separated plaintext keys or "sha256:<hex>" digests. Never commit.
     api_keys: str = ""

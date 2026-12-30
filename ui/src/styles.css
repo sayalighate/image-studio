@@ -1,0 +1,232 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #131a2e;
+  --line: #243049;
+  --text: #e6ebf5;
+  --muted: #8a97b3;
+  --accent: #38bdf8;
+  --danger: #f87171;
+  --ok: #34d399;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1rem 0 0.5rem;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: #1a2340;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+button {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.primary {
+  background: var(--accent);
+  color: #04121c;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+button.danger {
+  color: var(--danger);
+}
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+}
+.notice {
+  color: var(--ok);
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: min(360px, 90vw);
+  display: grid;
+  gap: 0.6rem;
+}
+.app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 380px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "head head head" "list main editor";
+  height: 100vh;
+}
+header {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.spacer {
+  flex: 1;
+}
+aside {
+  padding: 0.8rem;
+  overflow: auto;
+  background: var(--panel);
+}
+aside[aria-label="Presets"] {
+  grid-area: list;
+  border-right: 1px solid var(--line);
+}
+aside.editor {
+  grid-area: editor;
+  border-left: 1px solid var(--line);
+}
+main {
+  grid-area: main;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+}
+.row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.presets {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.presets button {
+  width: 100%;
+  text-align: left;
+}
+.presets button.active {
+  border-color: var(--accent);
+  background: #14304a;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.preview {
+  margin-top: 0.8rem;
+  position: relative;
+}
+.preview img {
+  max-width: 100%;
+  max-height: calc(100vh - 220px);
+  display: block;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #000;
+}
+.badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--accent);
+  color: #04121c;
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.meta .warn {
+  color: #fbbf24;
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.7rem;
+}
+.field.row {
+  display: flex;
+}
+.field label {
+  font-size: 0.85rem;
+}
+textarea#preset-json {
+  width: 100%;
+  min-height: 320px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.report {
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+}
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "head" "list" "main" "editor";
+    height: auto;
+  }
+}

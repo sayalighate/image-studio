@@ -7,6 +7,7 @@ pixels. No AI or LLM runs at render time.
 - Sizes: 1080x1080, 1080x1350, 1080x1920, 1600x900
 - Layers: background, image, text (auto-fit), code, caption, shape, QR, chart, table
 - Code: Pygments themes, window frames, line highlight, diff, carousel auto-split
+- Web UI at /ui/: presets, variables form, live preview, JSON editor, import and download
 - Importers: PSD, SVG, Figma API, XMP, CUBE (each reports unsupported properties)
 - Automation: magic resize, CSV/JSON/RSS batch, watch folder, cron schedules, signed webhooks
 
@@ -25,8 +26,25 @@ Or run the tests: `python -m pytest --cov` (needs Chromium).
 Settings come from `STUDIO_*` environment variables or a `.env` file (see `.env.example`). Keys can also be set with
 `STUDIO_API_KEYS=key1,key2` (plaintext or `sha256:<hex>`). With no keys configured every `/v1` call and `/mcp` is refused.
 
-## REST
+## Web UI
 
+A React + TypeScript app served by the same server at `/ui/` (the root `/` redirects there). Behind a path prefix it is
+`https://<host>/<prefix>/ui/`, for example `https://v1nay.duckdns.org/studio/ui/`.
+
+1. Open the page and enter an API key. It is kept in session storage for that tab only and sent as a Bearer token. The page itself is public; every
+   API call still needs the key.
+2. Pick a preset on the left, or **New** for a starter, or **Import** a JSON, YAML, PSD, SVG, XMP or CUBE file (the unsupported-property report is shown).
+3. Fill in the variables on the right. The preview updates about half a second after you stop typing and shows server errors with their field path.
+   Preview draws the safe-zone guide when the preset has `safe_zone.show`.
+4. Edit the preset JSON in the editor (layers, boxes, fonts, themes). Invalid JSON is reported locally; everything else is validated by the server.
+5. Choose **Size** (magic resize) and **Format**, then **Download**. **Save** creates the preset or a new version; **Duplicate**, **Export JSON/YAML** and
+   **Delete** work on the selected preset.
+
+Development: `cd ui && npm ci && npm run dev` (proxies `/v1` to `127.0.0.1:8000`). Checks: `npm run lint`, `npm run format:check`, `npm run typecheck`,
+`npm test` (Vitest), `npm run build`. The browser test is `tests/e2e/test_ui.py` and needs `ui/dist`. The server serves `ui/dist` when it exists
+(`STUDIO_UI_DIR` to change it); the Docker image builds it in a Node stage.
+
+## REST
 Authenticate with `Authorization: Bearer <key>` or `X-API-Key`. Errors are `{"code", "message", "field"}` with status
 401, 404, 409, 413, 415, 422, 429 (with `Retry-After`), 501 or 504.
 
@@ -255,6 +273,8 @@ curl ... -d '{"variables":{...},"size":"1080x1350","format":"webp"}' $BASE/v1/re
 curl -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d @my-preset.json $BASE/v1/presets
 ```
 
+Open the web UI at https://v1nay.duckdns.org/studio/ui/ and sign in with the same key.
+
 Behind a path prefix, MCP clients use `https://v1nay.duckdns.org/studio/mcp`:
 
 ```json
@@ -284,7 +304,7 @@ warm median 0.23 s, p95 0.24 s, browser start 0.39 s. The 3 s target on 2 vCPU /
 ## Project layout
 
 ```
-app/{api,mcp,cli,core,renderer,importers,automation,storage}   templates/  presets/  fonts/  deploy/  scripts/
+app/{api,mcp,cli,core,renderer,importers,automation,storage}   ui/ (React + Vite)   templates/  presets/  fonts/  deploy/  scripts/
 tests/{unit,e2e,snapshots}   .claude/{skills,agents}   .github/workflows/
 ```
 

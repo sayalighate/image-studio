@@ -21,6 +21,9 @@ python -m mypy
 python -m pytest --cov            # needs Chromium; coverage must stay >= 80%
 ```
 
+Web UI (Node 22): `cd ui && npm ci && npm run lint && npm run format:check && npm run typecheck && npm test && npm run build`.
+Build it before running `tests/e2e/test_ui.py` (the test is skipped when `ui/dist` is missing).
+
 CI runs the same checks plus a dependency scan (`pip-audit`), a secret scan (gitleaks) and a Docker build.
 
 ## Rules

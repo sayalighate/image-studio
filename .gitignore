@@ -20,3 +20,6 @@ scratch/
 *.db-shm
 # Large optional font, fetched by scripts/fetch_fonts.py
 fonts/NotoColorEmoji.ttf
+
+ui/node_modules/
+ui/dist/

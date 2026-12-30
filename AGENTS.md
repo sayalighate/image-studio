@@ -38,7 +38,9 @@ python -m mypy                                      # strict types for app/
 python -m pytest --cov                              # all tests, coverage gate 80%
 python -m pytest tests/unit -m "not browser"        # fast tests without Chromium
 UPDATE_SNAPSHOTS=1 python -m pytest tests/unit/test_snapshots.py   # refresh visual baselines
-python -m app.cli.main serve                        # REST + MCP on :8000
+python -m app.cli.main serve                        # REST + MCP + UI on :8000
+cd ui && npm ci && npm run lint && npm run format:check && npm run typecheck && npm test && npm run build   # web UI checks
+cd ui && npm run dev                                # UI dev server, proxies /v1 to :8000
 python scripts/bench.py                             # render latency
 ```
 
@@ -66,6 +68,7 @@ python scripts/bench.py                             # render latency
 | New importer | `app/importers/<name>.py`, dispatch in `dispatch.py`, report unsupported properties, tests |
 | New REST route | `app/api/routes.py` calling a `Service` method |
 | New MCP tool | `app/mcp/server.py` calling a `Service` method |
+| UI change | `ui/src` (api.ts is the only place that talks to the server; keep error handling on `ApiError`), tests in `ui/src/*.test.ts(x)` and `tests/e2e/test_ui.py` |
 | New setting | `app/core/config.py` and `.env.example` |
 
 Project skills live in `.claude/skills/` (add-preset, add-importer, release); review agents in `.claude/agents/`.

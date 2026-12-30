@@ -12,3 +12,6 @@ __pycache__
 .env
 .env.*
 fonts/NotoColorEmoji.ttf
+
+ui/node_modules
+ui/dist

@@ -6,6 +6,7 @@ versions follow [SemVer](https://semver.org).
 ## [Unreleased]
 
 ### Added
+- Web UI (React, TypeScript, Vite) at `/ui/`: preset list, variables form, live preview, JSON editor, import with unsupported-property report, save with versions, duplicate, export, delete and download. Vitest unit tests, ESLint, Prettier, and a Playwright browser test.
 - `deploy/run-shared-host.sh` and README sections for running behind an existing reverse proxy on a small host, using and updating the hosted instance.
 
 ### Fixed

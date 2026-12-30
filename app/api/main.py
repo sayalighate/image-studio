@@ -12,7 +12,8 @@ from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app import __version__
@@ -134,6 +135,14 @@ def create_app(container: Container | None = None, settings: Settings | None = N
             {"code": "internal_error", "message": "internal server error", "field": None},
             status_code=500,
         )
+
+    ui_dir = box.settings.ui_dir
+    if (ui_dir / "index.html").is_file():
+        app.mount("/ui", StaticFiles(directory=ui_dir, html=True), name="ui")
+
+        @app.get("/", include_in_schema=False)
+        async def home() -> RedirectResponse:
+            return RedirectResponse("ui/")  # relative, so it works behind a path prefix
 
     app.include_router(routes.public)
     app.include_router(routes.v1, prefix="/v1")
