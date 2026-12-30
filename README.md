@@ -227,8 +227,9 @@ handle_path /studio/* {
 The public URL is then `https://<host>/studio/` (for example `https://v1nay.duckdns.org/studio/health`).
 `run-shared-host.sh` sets `STUDIO_MCP_ALLOWED_HOSTS` to include the host. Without it `/mcp` answers 421.
 
-Without root you can add the same route at runtime through Caddy's admin API (`127.0.0.1:2019`, `PUT .../routes/<n>/handle/0/routes/0`
-with `"@id": "image-studio"`). It is lost when Caddy restarts from its Caddyfile. Remove it with `curl -X DELETE http://127.0.0.1:2019/id/image-studio`.
+Without root, `sh deploy/caddy-runtime-route.sh v1nay.duckdns.org 8110 studio` adds the same route through Caddy's admin API (it finds the
+site's route index itself). **It is lost every time Caddy reloads from its Caddyfile** (this already happened once when other routes were added),
+so add the block above to the Caddyfile for a permanent route. Remove the runtime route with `curl -X DELETE http://127.0.0.1:2019/id/image-studio`.
 
 **Update to a new version**
 
